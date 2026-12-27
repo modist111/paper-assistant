@@ -1,4 +1,6 @@
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
+import { createHash } from "node:crypto";
+import type { PdfPage } from "./parse";
 
 /**
  * 文本分块结果
@@ -8,7 +10,7 @@ export interface TextChunk {
   index: number;
   /** 分块文本内容 */
   content: string;
-  /** 内容哈希（SHA-256 前 16 字符，用于去重） */
+  /** 完整 SHA-256，用于追踪原文版本；不代表上传去重。 */
   contentHash: string;
   /** 元信息 */
   metadata: {
@@ -16,6 +18,9 @@ export interface TextChunk {
     startChar: number;
     /** 结束字符位置 */
     endChar: number;
+    page?: number;
+    pageStartChar?: number;
+    pageEndChar?: number;
   };
 }
 
@@ -71,36 +76,42 @@ export async function chunkText(
 
   const documents = await splitter.createDocuments([text]);
 
+  let previousStart = -1;
+  let previousEnd = 0;
   return documents.map((doc, index) => {
     const content = doc.pageContent;
-
-    // 生成简单的内容哈希
-    const contentHash = generateSimpleHash(content);
+    const start = text.indexOf(content, Math.max(previousStart + 1, previousEnd - chunkOverlap));
+    if (start < 0) throw new Error("无法定位文本块原文，停止发布错误引用");
+    previousStart = start;
+    previousEnd = start + content.length;
+    const contentHash = createHash("sha256").update(content).digest("hex");
 
     return {
       index,
       content,
       contentHash,
       metadata: {
-        startChar: text.indexOf(content),
-        endChar: text.indexOf(content) + content.length,
+        startChar: start,
+        endChar: previousEnd,
       },
     };
   });
 }
 
-/**
- * 简单的字符串哈希函数（非加密级别，性能优先）
- */
-function generateSimpleHash(str: string): string {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    const char = str.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
-    hash = hash & hash; // Convert to 32bit integer
+/** 不跨页分块，页码始终指向 PDF 的物理页，而非印刷页码。 */
+export async function chunkPdfPages(pages: PdfPage[], options: ChunkOptions = {}): Promise<TextChunk[]> {
+  const result: TextChunk[] = [];
+  for (const page of pages) {
+    for (const chunk of await chunkText(page.text, options)) {
+      result.push({ ...chunk, index: result.length, metadata: {
+        page: page.page,
+        pageStartChar: chunk.metadata.startChar, pageEndChar: chunk.metadata.endChar,
+        startChar: page.startChar + chunk.metadata.startChar,
+        endChar: page.startChar + chunk.metadata.endChar,
+      } });
+    }
   }
-  // 转为 16 进制字符串并填充到固定长度
-  return Math.abs(hash).toString(16).padStart(16, "0");
+  return result;
 }
 
 export default chunkText;

@@ -42,3 +42,6 @@ next-env.d.ts
 # IDE
 .idea/
 .vscode/settings.json
+
+# Local embeddings used by RAG evaluation
+/eval/.cache/

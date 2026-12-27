@@ -65,6 +65,11 @@ export async function embedText(text: string): Promise<number[]> {
  * @returns 二维 embedding 数组
  */
 export async function embedTexts(texts: string[]): Promise<number[][]> {
+  return (await embedTextsMeasured(texts)).embeddings;
+}
+
+/** Records provider usage without estimating tokens from character length. */
+export async function embedTextsMeasured(texts: string[]): Promise<{ embeddings: number[][]; inputTokens: number | null }> {
   assertEmbeddingConfigured();
   const response = await embeddingClient.embeddings.create({
     model: EMBEDDING_MODEL,
@@ -80,7 +85,7 @@ export async function embedTexts(texts: string[]): Promise<number[][]> {
   }
   embeddings.forEach(assertEmbeddingDimensions);
 
-  return embeddings;
+  return { embeddings, inputTokens: response.usage?.prompt_tokens ?? null };
 }
 
 export { embeddingClient };

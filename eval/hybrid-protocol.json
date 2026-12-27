@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "frozen_at": "2026-11-23T12:55:52.986630+00:00",
+  "dataset": "eval/heldout-dataset.json",
+  "dataset_sha256": "1a48feed8e74ca197a9b52198220837a61ac68e4659077635bad6111d59c3b5e",
+  "development_datasets": [
+    "eval/real-paper-dataset.json",
+    "eval/dataset.json"
+  ],
+  "variants": [
+    "dense-baseline",
+    "dense-wide",
+    "hybrid",
+    "hybrid-rerank"
+  ],
+  "dense_baseline_threshold": 0.6,
+  "dense_wide_threshold": null,
+  "dense_candidates": 20,
+  "lexical_candidates": 20,
+  "fusion": "RRF k=60 equal weights",
+  "fused_candidates": 20,
+  "rerank_model": "BAAI/bge-reranker-v2-m3",
+  "rerank_threshold": 0.05,
+  "final_count": 5,
+  "max_context_characters": 6000,
+  "neighbors": false,
+  "generation_model": "Qwen/Qwen2.5-7B-Instruct",
+  "embedding_model": "BAAI/bge-m3",
+  "generation_temperature": 0,
+  "generation_max_tokens": 2000,
+  "generation_prompt": "expanded identical for all four variants",
+  "variant_order": "rotated by question index",
+  "retry_policy": "no automatic rerank/generation retries; embedding SDK maxRetries=1 logged as aggregate request latency",
+  "latency": "each question live query embedding shared across variants + local PostgreSQL query + real rerank RTT + full generation; no browser/hosted DB latency; ingestion separate",
+  "statistics": "single run per question/variant, empirical nearest-rank p50/p95; report all errors in denominator; not a production percentile claim",
+  "annotation_method": "Assistant authored and checked against source text and rendered pages before any model evaluation; not independent human annotation. Regular-expression scoring requires separate human review.",
+  "test_policy": "No hyperparameter, prompt, or annotation edits after first held-out output inspection. Failure analysis after evaluation is descriptive only. Test is consumed for this version after inspection.",
+  "source_sha256": {
+    "src/lib/ai/hybrid-policy.ts": "3c042f4205aeffe6bb57a4b2416a7c9fe7a2dfeef0535e49db6b18296c3b676f",
+    "src/lib/ai/rerank.ts": "e75f8e1332e922ebbfa2950005a44697473a6229678816742f21a51d5d480d79",
+    "src/lib/ai/rag-prompt.ts": "cf045034460f7649c0b22858e18afd3768ca9c99dc64424ce348c3ae9807e25c",
+    "supabase/migrations/004_hybrid_retrieval.sql": "89c675ccf0b6139bf68fa7f682b7b1563f61984923f08cdc6a175331423d5514",
+    "src/lib/eval/metrics.ts": "1b79b451d39663d20f73bb3c3b51d4f18fa1c6f3a137ac2a5c91bbf57888d411"
+  },
+  "pdf_sha256": {
+    "fid.pdf": "a0b8708f35c78bc5799322a91e042f33233a5e48226c400843082c8a76b01175",
+    "dpr.pdf": "2abfc7991519be2b8ce30215905516fdb593218b7bf59e50ece0d8a088a7c4d5",
+    "sbert.pdf": "e2703128039850ba7e098bfc6c7d9f3f3e75e6318815c5dd90af71085b1d384e"
+  }
+}
