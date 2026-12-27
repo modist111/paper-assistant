@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import type { ChatMessage, SourceReference } from "@/types";
+import type { ChatMessage, SourceReference, CitationCheck } from "@/types";
+import { readChatEvents } from "@/lib/chat/stream";
 
 interface UseChatOptions {
   /** 论文 ID */
@@ -89,13 +90,10 @@ export function useChat({
         }
 
         // 处理 SSE 流
-        const reader = response.body?.getReader();
-        if (!reader) throw new Error("无法读取响应流");
-
-        const decoder = new TextDecoder();
+        if (!response.body) throw new Error("无法读取响应流");
         let assistantContent = "";
         let messageSources: SourceReference[] = [];
-        let receivedDone = false;
+        let citationCheck: CitationCheck | undefined;
 
         // 创建占位消息
         const assistantId = `assistant_${Date.now()}`;
@@ -108,53 +106,26 @@ export function useChat({
           },
         ]);
 
-        // 读取流
-        let buffer = "";
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split("\n");
-          buffer = lines.pop() || "";
-
-          for (const line of lines) {
-            const trimmed = line.trim();
-            if (!trimmed.startsWith("data: ")) continue;
-
-            const jsonStr = trimmed.slice(6);
-            let event: { type?: string; content?: string; sources?: SourceReference[]; message?: string };
-            try {
-              event = JSON.parse(jsonStr);
-            } catch {
-              continue;
-            }
-
-            if (event.type === "sources") {
-              messageSources = event.sources || [];
-              setSources(messageSources);
-            } else if (event.type === "chunk") {
-              assistantContent += event.content || "";
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantId ? { ...m, content: assistantContent } : m
-                )
-              );
-            } else if (event.type === "done") {
-              receivedDone = true;
-            } else if (event.type === "error") {
-              throw new Error(event.message || "生成失败");
-            }
+        for await (const event of readChatEvents(response.body)) {
+          if (event.type === "sources") {
+            messageSources = event.sources;
+            setSources(messageSources);
+          } else if (event.type === "chunk") {
+            assistantContent += event.content;
+            setMessages((previous) => previous.map((message) => message.id === assistantId
+              ? { ...message, content: assistantContent } : message));
+          } else if (event.type === "done") {
+            citationCheck = event.citation_check;
+          } else if (event.type === "error") {
+            throw new Error(event.message);
           }
         }
-
-        if (!receivedDone) throw new Error("回答流意外中断，请重试");
 
         // 更新最终消息
         setMessages((prev) =>
           prev.map((m) =>
             m.id === assistantId
-              ? { ...m, content: assistantContent, sources: messageSources }
+              ? { ...m, content: assistantContent, sources: messageSources, citation_check: citationCheck }
               : m
           )
         );

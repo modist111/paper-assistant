@@ -29,4 +29,11 @@ jobs:
       - run: npm run lint
       - run: npm run type-check
       - run: npm test
+      - run: npm run eval:rag -- --offline
+      - run: npm run eval:rag -- --offline --dataset eval/real-paper-dataset.json --output eval/reports/latest-real-offline.json
+      - run: npm run eval:hybrid -- --offline --output eval/reports/latest-hybrid-offline.json
       - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rag-offline-smoke-report
+          path: eval/reports/latest-*

@@ -1,0 +1,101 @@
+{
+  "report": "eval/reports/hybrid-heldout-2026-11-23.json",
+  "protocol_sha256": "8e20e6aea264d884eecb65db1b6c526e8743c1158e6cafd1a05ad85c40b0d02c",
+  "dataset_sha256": "1a48feed8e74ca197a9b52198220837a61ac68e4659077635bad6111d59c3b5e",
+  "rule_based_recoveries_vs_dense_wide": [
+    "dpr-08",
+    "fid-03",
+    "sbert-01",
+    "sbert-05"
+  ],
+  "rule_based_regressions_vs_dense_wide": [],
+  "unresolved": [
+    {
+      "id": "dpr-01",
+      "question": "DPR 论文作者列表中的第一位作者是谁？",
+      "primary": "candidate_miss",
+      "candidate_evidence_recall": 0,
+      "final_evidence_recall": 0,
+      "answer": "根据提供的论文片段，无法回答此问题。[S1] 中的文本与 DPR 论文作者列表无关，仅提供了挪威演员 Pl Hagen 的相关信息。"
+    },
+    {
+      "id": "dpr-02",
+      "question": "DPR 编码器输出的向量维度是多少？",
+      "primary": "candidate_miss",
+      "candidate_evidence_recall": 0,
+      "final_evidence_recall": 0,
+      "answer": "DPR编码器输出的向量维度是d维。[S1]"
+    },
+    {
+      "id": "dpr-04",
+      "question": "DPR 使用哪个库建立 passage 的向量索引？",
+      "primary": "rerank_or_score_filter_loss",
+      "candidate_evidence_recall": 1,
+      "final_evidence_recall": 0,
+      "answer": "根据提供的论文片段，无法回答此问题。原文中没有提到DPR使用哪个库建立passage的向量索引。[S1] [S2] [S3] [S4] [S5]"
+    },
+    {
+      "id": "fid-01",
+      "question": "FiD 论文作者列表中第一位作者是谁？",
+      "primary": "rerank_or_score_filter_loss",
+      "candidate_evidence_recall": 1,
+      "final_evidence_recall": 0,
+      "answer": "根据提供的论文片段，无法回答此问题。"
+    },
+    {
+      "id": "fid-06",
+      "question": "FiD 训练用了多少张 GPU，型号和单卡显存是什么？",
+      "primary": "rerank_or_score_filter_loss",
+      "candidate_evidence_recall": 1,
+      "final_evidence_recall": 0,
+      "answer": "根据提供的论文片段，无法回答此问题。"
+    },
+    {
+      "id": "sbert-04",
+      "question": "SBERT 的 triplet loss 实验使用什么距离，margin 设为多少？",
+      "primary": "generation_or_scoring",
+      "candidate_evidence_recall": 1,
+      "final_evidence_recall": 1,
+      "answer": "SBERT 的 triplet loss 实验使用欧几里得距离 [S1]，margin 设为 1 [S1]。"
+    },
+    {
+      "id": "sbert-06",
+      "question": "SBERT 在 NLI 数据上的分类目标训练了几个 epoch？",
+      "primary": "generation_or_scoring",
+      "candidate_evidence_recall": 1,
+      "final_evidence_recall": 1,
+      "answer": "根据提供的论文片段，无法回答此问题。原文中没有提到SBERT在NLI数据上的分类目标训练了多少个epoch。[S1]"
+    },
+    {
+      "id": "sbert-08",
+      "question": "Sentence-BERT 文中估计 BERT 计算全部句子对时使用的 GPU 型号是什么？",
+      "primary": "generation_or_scoring",
+      "candidate_evidence_recall": 1,
+      "final_evidence_recall": 1,
+      "answer": "根据提供的论文片段，无法回答此问题。原文中未提及 Sentence-BERT 计算全部句子对时使用的 GPU 型号。[S1]"
+    }
+  ],
+  "common_generation_subset": {
+    "count": 22,
+    "dense_wide_p50_ms": 1181.9723750000012,
+    "hybrid_rerank_p50_ms": 1762.1429579999967
+  },
+  "calls": {
+    "embedding": {
+      "requests": 47,
+      "input_tokens": 41478,
+      "output_tokens": 0
+    },
+    "generation": {
+      "requests": 92,
+      "input_tokens": 164007,
+      "output_tokens": 3544
+    },
+    "rerank": {
+      "requests": 30,
+      "input_tokens": 164351,
+      "output_tokens": 0
+    }
+  },
+  "caveat": "Diagnostic labels are based on frozen exact-quote/regex scoring. A later source review flags sbert-04 as a synonym-related false negative; frozen headline scores are not changed. Candidate-to-final loss may combine rerank position and score filtering unless the final list is empty."
+}

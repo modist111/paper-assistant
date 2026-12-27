@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "kind": "original-synthetic-smoke",
+  "license": "CC0-1.0",
+  "documents": [
+    {
+      "id": "atlas",
+      "title": "Atlas Retrieval: a synthetic research note",
+      "file": "fixtures/atlas.pdf"
+    },
+    {
+      "id": "harbor",
+      "title": "Harbor Indexing: a synthetic reliability note",
+      "file": "fixtures/harbor.pdf"
+    },
+    {
+      "id": "cedar",
+      "title": "Cedar Search: a synthetic comparison note",
+      "file": "fixtures/cedar.pdf"
+    }
+  ],
+  "cases": [
+    {
+      "id": "a1",
+      "document_id": "atlas",
+      "question": "Atlas 的语料包含多少篇论文和多少个问题？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "240 research papers and 1200 manually annotated questions"
+        }
+      ],
+      "answer_patterns": [
+        "240",
+        "1200"
+      ]
+    },
+    {
+      "id": "a2",
+      "document_id": "atlas",
+      "question": "Atlas 使用什么 embedding 模型，输出多少维？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "BAAI/bge-m3 embedding model with 1024 output dimensions"
+        }
+      ],
+      "answer_patterns": [
+        "bge-m3",
+        "1024"
+      ]
+    },
+    {
+      "id": "a3",
+      "document_id": "atlas",
+      "question": "Atlas 的分块大小和重叠是多少？单位是什么？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "1000 characters with a target overlap of 200 characters"
+        }
+      ],
+      "answer_patterns": [
+        "1000",
+        "200",
+        "字符|characters"
+      ]
+    },
+    {
+      "id": "a4",
+      "document_id": "atlas",
+      "question": "重排序前后 Recall@5 分别是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "vector retrieval achieved Recall@5 of 0.72"
+        },
+        {
+          "page": 3,
+          "quote": "Adding a reranker increased Recall@5 to 0.81"
+        }
+      ],
+      "answer_patterns": [
+        "0\\.72|72%",
+        "0\\.81|81%"
+      ]
+    },
+    {
+      "id": "a5",
+      "document_id": "atlas",
+      "question": "Atlas 支持扫描图片 PDF 的 OCR 吗？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "does not support OCR for scanned image-only PDFs"
+        }
+      ],
+      "answer_patterns": [
+        "不支持|does not support"
+      ]
+    },
+    {
+      "id": "a6",
+      "document_id": "atlas",
+      "question": "Atlas 最多检索几个片段，相似度阈值是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "at most five evidence chunks and uses a cosine similarity threshold of 0.60"
+        }
+      ],
+      "answer_patterns": [
+        "5|五|five",
+        "0\\.6|60%"
+      ]
+    },
+    {
+      "id": "h1",
+      "document_id": "harbor",
+      "question": "Harbor 空闲时多久轮询一次？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "polls for pending work every five seconds"
+        }
+      ],
+      "answer_patterns": [
+        "5|五|five"
+      ]
+    },
+    {
+      "id": "h2",
+      "document_id": "harbor",
+      "question": "Harbor 的租约有效期和心跳间隔是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "two-minute lease"
+        },
+        {
+          "page": 2,
+          "quote": "heartbeat every thirty seconds"
+        }
+      ],
+      "answer_patterns": [
+        "2|两|二|two",
+        "30|三十|thirty"
+      ]
+    },
+    {
+      "id": "h3",
+      "document_id": "harbor",
+      "question": "索引最多尝试几次，包含第一次吗？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "three attempts including the initial attempt"
+        }
+      ],
+      "answer_patterns": [
+        "3|三|three",
+        "包含|包括|including"
+      ]
+    },
+    {
+      "id": "h4",
+      "document_id": "harbor",
+      "question": "临时失败后前两次等待时间分别是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "ten seconds after the first attempt and twenty seconds after the second attempt"
+        }
+      ],
+      "answer_patterns": [
+        "10|十|ten",
+        "20|二十|twenty"
+      ]
+    },
+    {
+      "id": "h5",
+      "document_id": "harbor",
+      "question": "索引失败后是从已完成的分块继续吗？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "restarts the entire document after failure"
+        }
+      ],
+      "answer_patterns": [
+        "整篇|整个|全文|entire"
+      ]
+    },
+    {
+      "id": "h6",
+      "document_id": "harbor",
+      "question": "service role 是否会绕过 RLS？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "service-role client can bypass RLS"
+        }
+      ],
+      "answer_patterns": [
+        "绕过|bypass"
+      ]
+    },
+    {
+      "id": "c1",
+      "document_id": "cedar",
+      "question": "Cedar 的英文问题和中文问题各有多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "160 English questions and 160 Chinese questions"
+        }
+      ],
+      "answer_patterns": [
+        "160"
+      ]
+    },
+    {
+      "id": "c2",
+      "document_id": "cedar",
+      "question": "Cedar 中关键词和混合检索的 MRR 各是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "keyword-only baseline achieved an MRR of 0.54"
+        },
+        {
+          "page": 2,
+          "quote": "Hybrid keyword and dense retrieval achieved an MRR of 0.68"
+        }
+      ],
+      "answer_patterns": [
+        "0\\.54",
+        "0\\.68"
+      ]
+    },
+    {
+      "id": "c3",
+      "document_id": "cedar",
+      "question": "Cedar 对不可回答问题的拒答准确率是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "refusal accuracy of 0.90"
+        }
+      ],
+      "answer_patterns": [
+        "0\\.9|90%"
+      ]
+    },
+    {
+      "id": "c4",
+      "document_id": "cedar",
+      "question": "Cedar 将原始回答和逐题结果保存为什么格式？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "per-question latency in JSON reports"
+        }
+      ],
+      "answer_patterns": [
+        "JSON"
+      ]
+    },
+    {
+      "id": "c5",
+      "document_id": "cedar",
+      "question": "什么叫 false refusal？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "refuses a question that has annotated supporting evidence"
+        }
+      ],
+      "answer_patterns": [
+        "有.*证据|有.*依据|has.*evidence"
+      ]
+    },
+    {
+      "id": "c6",
+      "document_id": "cedar",
+      "question": "Cedar 的测试文档使用什么许可？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "released under CC0"
+        }
+      ],
+      "answer_patterns": [
+        "CC0"
+      ]
+    },
+    {
+      "id": "a7",
+      "document_id": "atlas",
+      "question": "Atlas 实验使用的 GPU 具体型号是什么？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "a8",
+      "document_id": "atlas",
+      "question": "Atlas 每月 API 费用是多少人民币？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "h7",
+      "document_id": "harbor",
+      "question": "Harbor 公网生产环境的最高并发用户数量是多少？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "h8",
+      "document_id": "harbor",
+      "question": "Harbor 使用的 Redis 版本号是什么？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "c7",
+      "document_id": "cedar",
+      "question": "Cedar 作者的电子邮箱地址是什么？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "c8",
+      "document_id": "cedar",
+      "question": "Cedar 使用的 embedding 模型训练数据有哪些？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    }
+  ]
+}

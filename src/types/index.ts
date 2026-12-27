@@ -40,12 +40,20 @@ export interface ChunkMetadata {
   start_char?: number;
   end_char?: number;
   embedding_model?: string;
+  page_start_char?: number;
+  page_end_char?: number;
+  citation_version?: number;
 }
 
 /** RAG 检索结果 */
 export interface RetrievalResult {
   chunk: DocumentChunk;
   similarity: number;
+  retrieval_origin?: "dense" | "neighbor" | "hybrid";
+  dense_rank?: number | null;
+  lexical_rank?: number | null;
+  fusion_score?: number;
+  rerank_score?: number;
 }
 
 /** 聊天消息 */
@@ -55,14 +63,29 @@ export interface ChatMessage {
   content: string;
   sources?: SourceReference[];
   created_at?: string;
+  citation_check?: CitationCheck;
 }
 
 /** 来源引用 */
 export interface SourceReference {
+  citation_id: string;
+  chunk_id: string;
+  document_id: string;
   chunk_index: number;
   content: string;
   page?: number;
   similarity: number;
+  /** 通过所有者验证后跳转到短期签名 PDF；不保存签名 URL。 */
+  url?: string;
+  location_verified: boolean;
+  retrieval_origin?: "dense" | "neighbor" | "hybrid";
+  rerank_score?: number;
+}
+
+export interface CitationCheck {
+  status: "valid" | "missing" | "invalid" | "not_applicable";
+  cited_ids: string[];
+  invalid_ids: string[];
 }
 
 /** 上传响应 */

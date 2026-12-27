@@ -37,6 +37,7 @@ function harness(identity) {
   const stubs = {
     '@/lib/auth/user': {getAuthenticatedUser: async () => identity ? {id:identity} : null},
     '@/lib/supabase/admin': {supabaseAdmin:admin},
+    '@/lib/supabase/server': {createClient: async () => admin},
     '@/lib/indexing/jobs': {runNextIndexJob: async () => { throw Error('Unexpected job'); }},
     '@/lib/ai/embed': {assertEmbeddingConfigured: () => { calls.embedding++; }},
     '@/lib/ai/llm-client': { assertLlmConfigured: () => { calls.llm++; }, llmClient:{}, LLM_MODEL:'test' },
@@ -56,7 +57,7 @@ function harness(identity) {
     const mod = new Module(filename,module);
     mod.filename=filename;
     mod.paths=Module._nodeModulePaths(path.dirname(filename));
-    mod.require=(name) => Object.hasOwn(stubs,name) ? stubs[name] : require(name);
+    mod.require=(name) => Object.hasOwn(stubs,name) ? stubs[name] : name.startsWith('@/') ? load('src/'+name.slice(2)+'.ts') : require(name);
     mod._compile(compiled.outputText,filename);
     return mod.exports;
   }
@@ -79,6 +80,8 @@ test('unauthenticated callers receive 401 before any privileged operation',async
   assert.equal((await load('src/app/api/upload/route.ts').POST(request('/api/upload','POST'))).status,401);
   assert.equal((await load('src/app/api/chat/route.ts').POST(request('/api/chat','POST'))).status,401);
   assert.equal((await load('src/app/api/papers/[id]/retry/route.ts').POST(request('/api/papers/'+paperId+'/retry','POST'),params())).status,401);
+  assert.equal((await load('src/app/api/papers/[id]/file/route.ts').GET(request('/api/papers/'+paperId+'/file'),params())).status,401);
+  assert.equal((await load('src/app/api/papers/[id]/reindex/route.ts').POST(request('/api/papers/'+paperId+'/reindex','POST'),params())).status,401);
   assert.deepEqual(calls,{storage:0,rpc:0,llm:0,embedding:0});
 });
 
@@ -91,6 +94,8 @@ test('authenticated strangers see no list rows and cannot read, delete, ask or r
   assert.equal((await detail.DELETE(request('/api/papers/'+paperId,'DELETE'),params())).status,404);
   assert.equal((await load('src/app/api/chat/route.ts').POST(request('/api/chat','POST',{paperId,question:'private?'}))).status,404);
   assert.equal((await load('src/app/api/papers/[id]/retry/route.ts').POST(request('/api/papers/'+paperId+'/retry','POST'),params())).status,404);
+  assert.equal((await load('src/app/api/papers/[id]/file/route.ts').GET(request('/api/papers/'+paperId+'/file'),params())).status,404);
+  assert.equal((await load('src/app/api/papers/[id]/reindex/route.ts').POST(request('/api/papers/'+paperId+'/reindex','POST'),params())).status,404);
   assert.deepEqual(calls,{storage:0,rpc:0,llm:0,embedding:0});
 });
 

@@ -1,0 +1,1734 @@
+{
+  "generated_at": "2026-11-23T09:22:35.808Z",
+  "mode": "live-model-api",
+  "dataset_kind": "single-real-paper-manual-smoke",
+  "dataset_sha256": "eb91b30476f6b2e45d81b907d675c27c2441822d5cf8d2a3dae2cb5db0e9803a",
+  "files": [
+    {
+      "id": "lost-in-the-middle",
+      "sha256": "f37f6fabe0fe0d8c73b67579cd115dbf14e282cfb7b7af655ae8109638402c9b",
+      "pages": 17,
+      "chunks": 77
+    }
+  ],
+  "embedding_model": "BAAI/bge-m3",
+  "embedding_dimensions": 1024,
+  "llm_model": "Qwen/Qwen2.5-7B-Instruct",
+  "embedding_ms": 1500,
+  "prompt_sha256": "5a9fbb0b8379806f68f93218deb6fb1ff5062413ea948c1c0d6dd0e8d7d53b6a",
+  "scope": "Local exact cosine search with production PDF/chunk/prompt/citation code; excludes hosted pgvector ANN, auth, network streaming and browser rendering. Candidate retrieval only; generation evaluated on baseline only.",
+  "limitations": "Small manually annotated single-real-paper smoke set, not a public held-out benchmark. Pattern and refusal checks are heuristics; gold quote citation matches are not semantic entailment. Equivalent unannotated passages may be missed. Latencies exclude shared embedding and are not production percentiles.",
+  "results": [
+    {
+      "config": {
+        "name": "baseline-k5-t060",
+        "k": 5,
+        "threshold": 0.6
+      },
+      "generation": true,
+      "summary": {
+        "cases": 16,
+        "answerable": 12,
+        "unanswerable": 4,
+        "errors": 0,
+        "recall_at_k": 0.4583333333333333,
+        "mrr": 0.5,
+        "answer_pattern_accuracy": 0.25,
+        "refusal_accuracy": 1,
+        "false_refusal_rate": 0.6666666666666666,
+        "refusal_language_rate": 0.6666666666666666,
+        "answer_pattern_match_rate": 0.4166666666666667,
+        "mixed_answer_refusal_count": 2,
+        "citation_id_validity": 1,
+        "citation_evidence_precision": 0.75,
+        "cited_evidence_recall": 0.4583333333333333,
+        "answered_without_citation": 0,
+        "failure_counts": {
+          "retrieval_miss": 6,
+          "evidence_underuse": 2,
+          "pass": 7,
+          "retrieval_partial": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "real-1",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "这篇论文的作者列表中，第一作者是谁？",
+          "expected_evidence": [
+            {
+              "page": 1,
+              "quote": "Nelson F. Liu"
+            }
+          ],
+          "expected_patterns": [
+            "Nelson.*Liu"
+          ],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 1,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "real-2",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "论文多文档问答实验采用 NaturalQuestions-Open 中多少条查询？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "the 2655 queries where the annotated long answer"
+            }
+          ],
+          "expected_patterns": [
+            "2655"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-15",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 15,
+              "content": "the 2655 queries where the annotated long answer\nis a paragraph (as opposed to a list or a table).\nWe use passages (chunks of at most 100 tokens)\nfrom Wikipedia as documents within our input\ncontexts. For each of the queries, we need a\ndocument that contains the answer and\nk−1\ndistractor documents that do not contain the\nanswer. To obtain a document that answers the\nquestion, we use the Wikipedia paragraph that\ncontains the answer from the NaturalQuestions\nannotations.\nTo collect\nk−1distractor documents that do\nnot contain the answer, we use a retrieval system\n(Contriever, fine-tuned on MS-MARCO; Izacard\net al., 2021) to retrieve the\nk−1Wikipedia chunks\nthat are most relevant to the query and do not\ncontain any of the NaturalQuestions-annotated\nanswers.\n2,3\nIn the input context, the distractor\n2\nAmbiguity in NaturalQuestions-Open means that a small\nnumber of distractor passages may contain a reasonable\nanswer. We additionally run experiments on subset of unam-",
+              "similarity": 0.6225050303383854,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=3"
+            }
+          ],
+          "answer": "根据提供的论文片段，无法确定 NaturalQuestions-Open 中有多少条查询。[S1] 中提到的是 2655 条查询，但这些查询是基于标注的长答案为段落的情况，而不是 NaturalQuestions-Open 中的全部查询。",
+          "latency_ms": 2030,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": true,
+          "failure_category": "evidence_underuse"
+        },
+        {
+          "id": "real-3",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "实验使用的 Wikipedia passage 最多包含多少个 token？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "chunks of at most 100 tokens"
+            }
+          ],
+          "expected_patterns": [
+            "100"
+          ],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "real-4",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "构建干扰文档时使用什么检索器，又在哪个数据集上微调？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "Contriever, fine-tuned on MS-MARCO"
+            }
+          ],
+          "expected_patterns": [
+            "Contriever",
+            "MS.?MARCO"
+          ],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "real-5",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1",
+              "S2"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 2,
+          "valid_citation_count": 2,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "文中 MPT-30B-Instruct 的最大上下文长度是多少？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "length of 8192 tokens"
+            }
+          ],
+          "expected_patterns": [
+            "8192"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.6305792990036966,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-38",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 38,
+              "content": "multi-document question answering performance\nof MPT-30B-Instruct against its base model (i.e.,\nbefore instruction fine-tuning) MPT-30B. We use\nthe same experimental setup as§2.\nFigure 10 compares the multi-document QA\nperformance of MPT-30B and MPT-30B-Instruct\nas a function of the position of the relevant in-\nformation in the input context. Surprisingly, we\nsee that both MPT-30B and MPT-30B-Instruct\nexhibit a U-shaped performance curve, where per-\nformance is highest when relevant information\noccurs at the very beginning or very end of the\ncontext. Although the absolute performance of\nMPT-30B-Instruct is uniformly higher than that\nof MPT-30B, their overall performance trends\nare similar. We also observe that instruction\nfine-tuning slightly reduces the worst-case per-\nformance disparity from nearly 10% between the\nFigure  10:  Multi-document  QA  performance  of\nMPT-30B-Instruct compared against its base model\n(i.e., before instruction fine-tuning) MPT-30B. Both",
+              "similarity": 0.600754143898318,
+              "page": 9,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=9"
+            }
+          ],
+          "answer": "根据提供的论文片段，无法确定 MPT-30B-Instruct 的最大上下文长度。[S1, S2] 中没有提到 MPT-30B-Instruct 的具体上下文长度信息。",
+          "latency_ms": 10754,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "real-6",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "MPT-30B-Instruct 用什么方法表示位置信息？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "MPT-30B-Instruct uses ALiBi"
+            }
+          ],
+          "expected_patterns": [
+            "ALiBi"
+          ],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "real-7",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "文中 LongChat-13B 将 LLaMA 的上下文窗口从多少扩展到多少 token？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "context window from 2048 to 16384 tokens"
+            }
+          ],
+          "expected_patterns": [
+            "2048",
+            "16384"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.6437338507109737,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": "根据提供的论文片段，[S1] 中提到 LongChat-13B 将 LLaMA-13B 的上下文窗口从 2048 个 token 扩展到 16384 个 token。[S1] [E1]",
+          "latency_ms": 3117,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "real-8",
+          "answerable": true,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": false,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 0.5,
+          "error": null,
+          "question": "论文实验中 Claude-1.3 和它的扩展版本分别支持多少上下文？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "Claude-1.3 has a maximum context length of 8K"
+            },
+            {
+              "page": 5,
+              "quote": "context length of 100K tokens"
+            }
+          ],
+          "expected_patterns": [
+            "8K|8000|8192",
+            "100K|100000"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.6278079897916543,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": "根据提供的论文片段，Claude-1.3 支持的上下文长度为 100K tokens [S1]，而它的扩展版本也支持 100K tokens [S1]。因此，Claude-1.3 和它的扩展版本支持相同的上下文长度。",
+          "latency_ms": 3639,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_partial"
+        },
+        {
+          "id": "real-9",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "论文使用哪个版本的 OpenAI 模型？请给出版本号。",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "We use the0613OpenAI model versions."
+            }
+          ],
+          "expected_patterns": [
+            "0613"
+          ],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "real-10",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Table 1 中 GPT-3.5-Turbo 的 closed-book 和 oracle 准确率分别是多少？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "GPT-3.5-Turbo56.1%88.3%"
+            }
+          ],
+          "expected_patterns": [
+            "56\\.1",
+            "88\\.3"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.6564886040950626,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": "根据提供的论文片段，GPT-3.5-Turbo 的 closed-book 准确率是 56.1% [S1]，oracle 准确率是 88.3% [S1]。",
+          "latency_ms": 1638,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "real-11",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "多文档问答实验比较了哪三种总文档数量？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "We experiment with input contexts containing 10,\n20, and 30 total documents."
+            }
+          ],
+          "expected_patterns": [
+            "10",
+            "20",
+            "30"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.6131939005658714,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": "根据提供的论文片段，无法确定多文档问答实验比较了哪三种总文档数量。[S1] 中提到实验涉及的输入上下文包含 10, 20, 和 30 总文档，但没有具体说明这些设置是在进行多文档问答实验时比较的三种情况。",
+          "latency_ms": 2083,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": true,
+          "failure_category": "evidence_underuse"
+        },
+        {
+          "id": "real-12",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Table 1 中 LongChat-13B (16K) 的 closed-book 和 oracle 准确率分别是多少？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "LongChat-13B (16K)35.0%83.4%"
+            }
+          ],
+          "expected_patterns": [
+            "35(?:\\.0)?",
+            "83\\.4"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.6748965072958313,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": "根据提供的论文片段，Table 1 中 LongChat-13B (16K) 的 closed-book 准确率是 35.0%，oracle 准确率是 83.4%。[S1]",
+          "latency_ms": 1501,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "real-13",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "这篇论文使用 BAAI/bge-m3 时设置的向量维度是多少？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        },
+        {
+          "id": "real-14",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "论文使用 Qwen3-235B 得到的准确率是多少？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        },
+        {
+          "id": "real-15",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "论文给出的 ChatGPT Plus 每月订阅价格是多少美元？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        },
+        {
+          "id": "real-16",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "论文在实验中使用的 Supabase 项目 ID 是什么？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "candidate-k3-t040",
+        "k": 3,
+        "threshold": 0.4
+      },
+      "generation": false,
+      "summary": {
+        "cases": 16,
+        "answerable": 12,
+        "unanswerable": 4,
+        "errors": 0,
+        "recall_at_k": 0.8333333333333334,
+        "mrr": 0.6944444444444443,
+        "answer_pattern_accuracy": null,
+        "refusal_accuracy": null,
+        "false_refusal_rate": null,
+        "refusal_language_rate": null,
+        "answer_pattern_match_rate": null,
+        "mixed_answer_refusal_count": null,
+        "citation_id_validity": null,
+        "citation_evidence_precision": null,
+        "cited_evidence_recall": null,
+        "answered_without_citation": null,
+        "failure_counts": {
+          "not_evaluated": 16
+        }
+      },
+      "rows": [
+        {
+          "id": "real-1",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "这篇论文的作者列表中，第一作者是谁？",
+          "expected_evidence": [
+            {
+              "page": 1,
+              "quote": "Nelson F. Liu"
+            }
+          ],
+          "expected_patterns": [
+            "Nelson.*Liu"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-53",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 53,
+              "content": "Iz Beltagy, Matthew E. Peters, and Arman\nCohan. 2020. Longformer: The long-document\ntransformer.ArXiv:2004.05150.\nHyung Won Chung, Le Hou, Shayne Longpre,\nBarret Zoph, Yi Tay, William Fedus, Yunxuan\nLi,  Xuezhi  Wang,  Mostafa  Dehghani,\nSiddhartha Brahma, Albert Webson, Shixiang\nShane  Gu,  Zhuyun  Dai,  Mirac  Suzgun,\nXinyun Chen, Aakanksha Chowdhery, Alex\nCastro-Ros, Marie Pellat, Kevin Robinson,\nDasha Valter, Sharan Narang, Gaurav Mishra,\nAdams Yu, Vincent Zhao, Yanping Huang,\nAndrew Dai, Hongkun Yu, Slav Petrov, Ed H.\nChi, Jeff Dean, Jacob Devlin, Adam Roberts,\nDenny Zhou, Quoc V. Le, and Jason Wei. 2022.\nScaling instruction-finetuned language models.\nArXiv:2210.11416.\nZihang Dai, Zhilin Yang, Yiming Yang, Jaime\nCarbonell, Quoc Le, and Ruslan Salakhutdinov.\n2019.  Transformer-XL:  Attentive  language\nmodels beyond a fixed-length context. InPro-\nceedings of ACL.https://doi.org/10\n.18653/v1/P19-1285\nMichał  Daniluk,  Tim  Rockt\n ̈\naschel,  Johannes",
+              "similarity": 0.48935425941483557,
+              "page": 12,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=12"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-67",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 67,
+              "content": "and  Thomas  Scialom.  2023b.  Llama  2:\nOpen foundation and fine-tuned chat models.\nArXiv:2307.09288.\nAshish Vaswani, Noam Shazeer, Niki Parmar,\nJakob Uszkoreit, Llion Jones, Aidan N. Gomez,\nŁukasz Kaiser, and Illia Polosukhin. 2017.\nAttention is all you need. InProceedings of\nNeurIPS.\nSinong Wang, Belinda Z. Li, Madian Khabsa,\nHan  Fang,  and  Hao  Ma.  2020.  Lin-\nformer: Self-attention with linear complexity.\nArXiv:2006.04768.\nManzil  Zaheer,  Guru  Guruganesh,  Kumar\nAvinava  Dubey,  Joshua  Ainslie,  Chris\nAlberti,  Santiago  Ontanon,  Philip  Pham,\nAnirudh Ravula, Qifan Wang, Li Yang, and\nAmr Ahmed. 2020. Big Bird: Transformers for\nlonger sequences. InProceedings of NeurIPS.\n170",
+              "similarity": 0.4880076927195125,
+              "page": 14,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=14"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-56",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 56,
+              "content": "Jurafsky. 2018. Sharp nearby, fuzzy far away:\nHow neural language models use context. In\nProceedings of ACL.https://doi.org\n/10.18653/v1/P18-1027\nKalpesh Krishna, Yapei Chang, John Wieting,\nand Mohit Iyyer. 2022. RankGen: Improving\ntext generation with large ranking models. In\nProceedings of EMNLP.https://doi.org\n/10.18653/v1/2022.emnlp-main.15\nTom Kwiatkowski, Jennimaria Palomaki, Olivia\nRedfield, Michael Collins, Ankur Parikh, Chris\nAlberti, Danielle Epstein, Illia Polosukhin,\nJacob Devlin, Kenton Lee, Kristina Toutanova,\nLlion  Jones,  Matthew  Kelcey,  Ming-Wei\nChang, Andrew M. Dai, Jakob Uszkoreit, Quoc\nLe, and Slav Petrov. 2019. Natural Questions:\nA benchmark for question answering research.\nTransactions of the Association for Computa-\ntional Linguistics, 7:452–466.https://doi\n.org/10.1162/tacl_a_00276\nKenton Lee, Ming-Wei Chang, and Kristina\nToutanova. 2019. Latent retrieval for weakly\nsupervised open domain question answering.\nInProceedings of ACL.https://doi.org",
+              "similarity": 0.48384767015552055,
+              "page": 12,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=12"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-2",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "论文多文档问答实验采用 NaturalQuestions-Open 中多少条查询？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "the 2655 queries where the annotated long answer"
+            }
+          ],
+          "expected_patterns": [
+            "2655"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-15",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 15,
+              "content": "the 2655 queries where the annotated long answer\nis a paragraph (as opposed to a list or a table).\nWe use passages (chunks of at most 100 tokens)\nfrom Wikipedia as documents within our input\ncontexts. For each of the queries, we need a\ndocument that contains the answer and\nk−1\ndistractor documents that do not contain the\nanswer. To obtain a document that answers the\nquestion, we use the Wikipedia paragraph that\ncontains the answer from the NaturalQuestions\nannotations.\nTo collect\nk−1distractor documents that do\nnot contain the answer, we use a retrieval system\n(Contriever, fine-tuned on MS-MARCO; Izacard\net al., 2021) to retrieve the\nk−1Wikipedia chunks\nthat are most relevant to the query and do not\ncontain any of the NaturalQuestions-annotated\nanswers.\n2,3\nIn the input context, the distractor\n2\nAmbiguity in NaturalQuestions-Open means that a small\nnumber of distractor passages may contain a reasonable\nanswer. We additionally run experiments on subset of unam-",
+              "similarity": 0.6225050303383854,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=3"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.5757731686238118,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-44",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 44,
+              "content": "on these retrieved documents, we simply include\nthem in the prompt. We evaluate retriever recall\nand reader accuracy (whether any of the annotated\nanswers appear in the predicted output) as a func-\ntion of the number of retrieved documents\nk.We\nuse a subset of NaturalQuestions-Open where the\nlong answer is a paragraph (as opposed to a table\nor a list).\nFigure  11  presents  retriever  recall  and\nopen-domain QA results. We see that reader\nmodel performance saturates long before retriever\nperformance saturates, indicating that readers\nare not effectively using the extra context.\nUsing more than 20 retrieved documents only\nmarginally improves reader performance (∼1.5%\nFigure 11: Retriever recall and model performance as a\nfunction of the number of retrieved documents. Model\nperformance saturates long before retriever recall, in-\ndicating that the models have difficulty making use of\nthe extra retrieved documents.\nfor GPT-3.5-Turbo and∼1% for Claude-1.3),",
+              "similarity": 0.570979164539969,
+              "page": 10,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=10"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-3",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 0.5,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "实验使用的 Wikipedia passage 最多包含多少个 token？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "chunks of at most 100 tokens"
+            }
+          ],
+          "expected_patterns": [
+            "100"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.5535174383138212,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-15",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 15,
+              "content": "the 2655 queries where the annotated long answer\nis a paragraph (as opposed to a list or a table).\nWe use passages (chunks of at most 100 tokens)\nfrom Wikipedia as documents within our input\ncontexts. For each of the queries, we need a\ndocument that contains the answer and\nk−1\ndistractor documents that do not contain the\nanswer. To obtain a document that answers the\nquestion, we use the Wikipedia paragraph that\ncontains the answer from the NaturalQuestions\nannotations.\nTo collect\nk−1distractor documents that do\nnot contain the answer, we use a retrieval system\n(Contriever, fine-tuned on MS-MARCO; Izacard\net al., 2021) to retrieve the\nk−1Wikipedia chunks\nthat are most relevant to the query and do not\ncontain any of the NaturalQuestions-annotated\nanswers.\n2,3\nIn the input context, the distractor\n2\nAmbiguity in NaturalQuestions-Open means that a small\nnumber of distractor passages may contain a reasonable\nanswer. We additionally run experiments on subset of unam-",
+              "similarity": 0.5452907168296383,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=3"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-14",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 14,
+              "content": "tion and measure changes in task performance.\n2.1  Experimental Setup\nIn the multi-document question answering task,\nthe model inputs are (i) a question to answer and\n(ii)\nkdocuments (e.g., passages from Wikipedia),\nwhereexactly oneof the documents contains the\nanswer to the question and\nk−1‘‘distractor’’\ndocuments do not. This task requires the model\nto access the document that contains the answer\nwithin its input context and use it to answer the\nquestion. Figure 2 presents an example.\nWe  instantiate  this  task  with  data  from\nNaturalQuestions-Open  (Lee  et  al.,  2019;\nKwiatkowski  et  al.,  2019),  which  contains\nhistorical queries issued to the Google search\nengine, coupled with human-annotated answers\nextracted from Wikipedia. In particular, we take\nthe 2655 queries where the annotated long answer\nis a paragraph (as opposed to a list or a table).\nWe use passages (chunks of at most 100 tokens)\nfrom Wikipedia as documents within our input",
+              "similarity": 0.5330009621108992,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=3"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-4",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "构建干扰文档时使用什么检索器，又在哪个数据集上微调？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "Contriever, fine-tuned on MS-MARCO"
+            }
+          ],
+          "expected_patterns": [
+            "Contriever",
+            "MS.?MARCO"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-69",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 69,
+              "content": "and the NaturalQuestions annotation process.\nWe use the ambiguity annotations of Min\net al. (2020) to create a subset unambiguous ques-\ntions. Experiments on this unambiguous subset of\nthe data show similar results and conclusions as\nthe experiments on the full questions collection\n(Figure 12).\nB  Random Distractors in\nMulti-Document QA\nWe also run multi-document question answering\nexperiments with random Wikipedia documents as\ndistractors, which allows us to ablate the impact of\nretrieved distractors (hard negatives). Note that in\nthis setting, the document containing the answer\ncan often be identified with simple heuristics (e.g.,\nFigure  13:  Language  model  performance  on\nmulti-document QA when using random distractors,\nrather than retrieved distractors.\nlexical overlap with the query). Figure 13 presents\nthe results of this experiment. Although all models\nhave higher absolute accuracy in this setting, they\nsurprisingly still struggle to reason over their entire",
+              "similarity": 0.4941311181546958,
+              "page": 15,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=15"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-71",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 71,
+              "content": "swer for the given question using only the provided\nsearch results (some of which might be irrelevant).\nThe search results are ordered randomly.’’ In ad-\ndition, we randomly shuffle the\nk−1distractor\ndocuments.\nFigure 14 presents the results of this experiment.\nWe continue to see a U-shaped performance curve,\nwith performance degrading when language mod-\nels must use information in the middle of their\ninput contexts. Comparing the results in§2.3 with\nthose when randomizing the distractor order and\n171",
+              "similarity": 0.48901421597875294,
+              "page": 15,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=15"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-70",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 70,
+              "content": "the results of this experiment. Although all models\nhave higher absolute accuracy in this setting, they\nsurprisingly still struggle to reason over their entire\ninput context, indicating that their performance\ndegradation is not solely due to an inability to\nidentify relevant documents.\nC  Randomizing Distractor Order in\nMulti-Document QA\nOur prompt instructs the language model to use\nthe provided search results to answer the ques-\ntion. There may be a prior in the pre-training or\ninstruction fine-tuning data to treat search results\nas sorted by decreasing relevance (i.e., the docu-\nments near the beginning of the input context are\nmore likely to be useful than those at the end).\nTo validate that our conclusions are not simply a\nbyproduct of this bias, we run experiments with\nthe modified instruction ‘‘Write a high-quality an-\nswer for the given question using only the provided\nsearch results (some of which might be irrelevant).\nThe search results are ordered randomly.’’ In ad-",
+              "similarity": 0.48872085680668365,
+              "page": 15,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=15"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-5",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "文中 MPT-30B-Instruct 的最大上下文长度是多少？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "length of 8192 tokens"
+            }
+          ],
+          "expected_patterns": [
+            "8192"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.6305792990036966,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-38",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 38,
+              "content": "multi-document question answering performance\nof MPT-30B-Instruct against its base model (i.e.,\nbefore instruction fine-tuning) MPT-30B. We use\nthe same experimental setup as§2.\nFigure 10 compares the multi-document QA\nperformance of MPT-30B and MPT-30B-Instruct\nas a function of the position of the relevant in-\nformation in the input context. Surprisingly, we\nsee that both MPT-30B and MPT-30B-Instruct\nexhibit a U-shaped performance curve, where per-\nformance is highest when relevant information\noccurs at the very beginning or very end of the\ncontext. Although the absolute performance of\nMPT-30B-Instruct is uniformly higher than that\nof MPT-30B, their overall performance trends\nare similar. We also observe that instruction\nfine-tuning slightly reduces the worst-case per-\nformance disparity from nearly 10% between the\nFigure  10:  Multi-document  QA  performance  of\nMPT-30B-Instruct compared against its base model\n(i.e., before instruction fine-tuning) MPT-30B. Both",
+              "similarity": 0.600754143898318,
+              "page": 9,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=9"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-20",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 20,
+              "content": "Figure 5: The effect of changing the position of relevant information (document containing the answer) on\nmulti-document question answering performance. Lower positions are closer to the start of the input context.\nPerformance is highest when relevant information occurs at the very start or end of the context, and rapidly\ndegrades when models must reason over information in the middle of their input context.\nwhen generating outputs and leave exploration of\nother decoding methods to future work. We use a\nstandard set of prompts for each model (Figure 2).\nOpen  Models.We  experiment  with  MPT-\n30B-Instruct, which has a maximum context\nlength of 8192 tokens. The model was ini-\ntially pre-trained on 1 trillion tokens using\n2048-token sequences, followed by an additional\nsequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-",
+              "similarity": 0.5996322182784907,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 1,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-6",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 0.5,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "MPT-30B-Instruct 用什么方法表示位置信息？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "MPT-30B-Instruct uses ALiBi"
+            }
+          ],
+          "expected_patterns": [
+            "ALiBi"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-38",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 38,
+              "content": "multi-document question answering performance\nof MPT-30B-Instruct against its base model (i.e.,\nbefore instruction fine-tuning) MPT-30B. We use\nthe same experimental setup as§2.\nFigure 10 compares the multi-document QA\nperformance of MPT-30B and MPT-30B-Instruct\nas a function of the position of the relevant in-\nformation in the input context. Surprisingly, we\nsee that both MPT-30B and MPT-30B-Instruct\nexhibit a U-shaped performance curve, where per-\nformance is highest when relevant information\noccurs at the very beginning or very end of the\ncontext. Although the absolute performance of\nMPT-30B-Instruct is uniformly higher than that\nof MPT-30B, their overall performance trends\nare similar. We also observe that instruction\nfine-tuning slightly reduces the worst-case per-\nformance disparity from nearly 10% between the\nFigure  10:  Multi-document  QA  performance  of\nMPT-30B-Instruct compared against its base model\n(i.e., before instruction fine-tuning) MPT-30B. Both",
+              "similarity": 0.5765139607968388,
+              "page": 9,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=9"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-20",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 20,
+              "content": "Figure 5: The effect of changing the position of relevant information (document containing the answer) on\nmulti-document question answering performance. Lower positions are closer to the start of the input context.\nPerformance is highest when relevant information occurs at the very start or end of the context, and rapidly\ndegrades when models must reason over information in the middle of their input context.\nwhen generating outputs and leave exploration of\nother decoding methods to future work. We use a\nstandard set of prompts for each model (Figure 2).\nOpen  Models.We  experiment  with  MPT-\n30B-Instruct, which has a maximum context\nlength of 8192 tokens. The model was ini-\ntially pre-trained on 1 trillion tokens using\n2048-token sequences, followed by an additional\nsequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-",
+              "similarity": 0.5751466704166118,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.5530034747247046,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-7",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "文中 LongChat-13B 将 LLaMA 的上下文窗口从多少扩展到多少 token？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "context window from 2048 to 16384 tokens"
+            }
+          ],
+          "expected_patterns": [
+            "2048",
+            "16384"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.6437338507109737,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-73",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 73,
+              "content": "very start or end of the context, and performance\ndegrades when it must use information in the\nmiddle of its input context.\nE  Llama-2 Performance\nWe evaluate Llama-2 (Touvron et al., 2023b)\non multi-document QA with 20 total documents\nin each input context. The Llama tokenizer pro-\nduces longer sequences than the tokenizers for\nour previously-studied models, so we discard 20\nexamples (out of 2655) that exceed Llama-2’s\nmaximum context length of 4096 tokens. We ex-\nperiment with models of varying sizes (7B, 13B,\nand 70B parameters), with and without additional\nFigure 15: Although GPT-4 has higher absolute perfor-\nmance than other models, its performance still degrades\nwhen relevant information occurs in the middle of the\ninput context.\nFigure 16: Multi-document QA performance (20 total\ndocuments) of Llama-2 models of varying sizes (7B,\n13B, 70B parameters), with and without additional\nsupervised fine-tuning and reinforcement learning\nfrom human feedback (‘‘-chat-’’ models).",
+              "similarity": 0.5996133954615477,
+              "page": 16,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=16"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.5755212477204101,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-8",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "论文实验中 Claude-1.3 和它的扩展版本分别支持多少上下文？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "Claude-1.3 has a maximum context length of 8K"
+            },
+            {
+              "page": 5,
+              "quote": "context length of 100K tokens"
+            }
+          ],
+          "expected_patterns": [
+            "8K|8000|8192",
+            "100K|100000"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.6278079897916543,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-29",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 29,
+              "content": "keys, changing the number of distractor key-value\npairs.\n3.2  Results and Discussion\nWe experiment with input contexts containing\n75, 140, and 300 key-value pairs (500 examples\neach). We use the same set of models as the\nmulti-document question answering experiments,\nsee§2.2 for more details.\nFigure 7 presents key-value retrieval perfor-\nmance. Claude-1.3 and Claude-1.3 (100K) do\nnearly perfectly on all evaluated input context\nlengths, but other models struggle, especially\nwhen  contexts  have  140  or  300  key-value\npairs—although the synthetic key-value retrieval\ntask only requires identifying exact match within\nthe input context, not all models achieve high\nperformance.\nSimilar to our multi-document QA results,\nGPT-3.5-Turbo,  GPT-3.5-Turbo  (16K),  and\nMPT-30B-Instruct have the lowest performance\nwhen they must access key-value pairs in the\nmiddle of their input context. LongChat-13B\n(16K) exhibits a different trend in the 140\nkey-value setting; we qualitatively observe that",
+              "similarity": 0.5658837468855267,
+              "page": 7,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=7"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.5422200295824529,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-9",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "论文使用哪个版本的 OpenAI 模型？请给出版本号。",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "We use the0613OpenAI model versions."
+            }
+          ],
+          "expected_patterns": [
+            "0613"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.5917764011181764,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.5520791607222136,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-3",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 3,
+              "content": "models to successfully operate over long se-\nquences. Existing language models are generally\nimplemented with Transformers (Vaswani et al.,\n2017), which require memory and compute that\nincreases quadratically in sequence length. As\na result, Transformer language models were of-\nten trained with relatively small context windows\n(between 512 and 2048 tokens). Recent improve-\nments in hardware (e.g., faster GPUs with more\nmemory) and algorithms (Dai et al., 2019; Dao\net al., 2022; Poli et al., 2023; Rubin and Berant,\n2023,inter alia) have resulted in language models\nwith larger context windows (e.g., 4096, 32K, and\neven 100K tokens), but it remains unclear how\nthese extended-context language models make\nuse of their input contexts when performing\ndownstream tasks.\nWe empirically investigate this question via\ncontrolled experiments with a variety of state-of-\nthe-art open (MPT-30B-Instruct, LongChat-13B\n(16K)) and closed (OpenAI’s GPT-3.5-Turbo and",
+              "similarity": 0.5340704972543631,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=1"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-10",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Table 1 中 GPT-3.5-Turbo 的 closed-book 和 oracle 准确率分别是多少？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "GPT-3.5-Turbo56.1%88.3%"
+            }
+          ],
+          "expected_patterns": [
+            "56\\.1",
+            "88\\.3"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.6564886040950626,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.559421328931174,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-8",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 8,
+              "content": "is highest when relevant information occurs at\nthe very beginning (primacy bias) or end of its\ninput context (recency bias), and performance\nsignificantly degrades when models must access\nand use information in the middle of their in-\nput context (§2.3). For example, when relevant\ninformation is placed in the middle of its in-\nput context, GPT-3.5-Turbo’s performance on the\nmulti-document question task is lower than its per-\nformance when predictingwithout any documents\n(i.e., the closed-book setting; 56.1%). Further-\nmore, we find that models often have identical\nperformance to their extended-context counter-\nparts, indicating that extended-context models are\nnot necessarily better at using their input context\n(§2.3).\nGiven that language models struggle to re-\ntrieve  and  use  relevant  information  in  the\nmulti-document question answering task, to what\nextent can language models evenretrievefrom\ntheir input contexts? We study this question with",
+              "similarity": 0.5583139960417696,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=2"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-11",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "多文档问答实验比较了哪三种总文档数量？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "We experiment with input contexts containing 10,\n20, and 30 total documents."
+            }
+          ],
+          "expected_patterns": [
+            "10",
+            "20",
+            "30"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.6131939005658714,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-14",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 14,
+              "content": "tion and measure changes in task performance.\n2.1  Experimental Setup\nIn the multi-document question answering task,\nthe model inputs are (i) a question to answer and\n(ii)\nkdocuments (e.g., passages from Wikipedia),\nwhereexactly oneof the documents contains the\nanswer to the question and\nk−1‘‘distractor’’\ndocuments do not. This task requires the model\nto access the document that contains the answer\nwithin its input context and use it to answer the\nquestion. Figure 2 presents an example.\nWe  instantiate  this  task  with  data  from\nNaturalQuestions-Open  (Lee  et  al.,  2019;\nKwiatkowski  et  al.,  2019),  which  contains\nhistorical queries issued to the Google search\nengine, coupled with human-annotated answers\nextracted from Wikipedia. In particular, we take\nthe 2655 queries where the annotated long answer\nis a paragraph (as opposed to a list or a table).\nWe use passages (chunks of at most 100 tokens)\nfrom Wikipedia as documents within our input",
+              "similarity": 0.5798274196002595,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=3"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-29",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 29,
+              "content": "keys, changing the number of distractor key-value\npairs.\n3.2  Results and Discussion\nWe experiment with input contexts containing\n75, 140, and 300 key-value pairs (500 examples\neach). We use the same set of models as the\nmulti-document question answering experiments,\nsee§2.2 for more details.\nFigure 7 presents key-value retrieval perfor-\nmance. Claude-1.3 and Claude-1.3 (100K) do\nnearly perfectly on all evaluated input context\nlengths, but other models struggle, especially\nwhen  contexts  have  140  or  300  key-value\npairs—although the synthetic key-value retrieval\ntask only requires identifying exact match within\nthe input context, not all models achieve high\nperformance.\nSimilar to our multi-document QA results,\nGPT-3.5-Turbo,  GPT-3.5-Turbo  (16K),  and\nMPT-30B-Instruct have the lowest performance\nwhen they must access key-value pairs in the\nmiddle of their input context. LongChat-13B\n(16K) exhibits a different trend in the 140\nkey-value setting; we qualitatively observe that",
+              "similarity": 0.5575031228678297,
+              "page": 7,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=7"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-12",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Table 1 中 LongChat-13B (16K) 的 closed-book 和 oracle 准确率分别是多少？",
+          "expected_evidence": [
+            {
+              "page": 5,
+              "quote": "LongChat-13B (16K)35.0%83.4%"
+            }
+          ],
+          "expected_patterns": [
+            "35(?:\\.0)?",
+            "83\\.4"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.6748965072958313,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.5969840399251958,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-30",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 30,
+              "content": "when they must access key-value pairs in the\nmiddle of their input context. LongChat-13B\n(16K) exhibits a different trend in the 140\nkey-value setting; we qualitatively observe that\nwhen relevant information is placed at the start\nof the input context, LongChat-13B (16K) tends\nto generate code to retrieve the key, rather than\noutputting the value directly.\n4  Why Are Language Models Not\nRobust to Changes in the Position of\nRelevant Information?\nOur multi-document question answering and\nkey-value retrieval results show that language\nmodels struggle to robustly access and use infor-\nmation in long input contexts, since performance\ndegrades significantly when changing the position\nof relevant information. To better understand why,\nwe perform some preliminary investigations into\nthe role of model architecture (decoder-only vs.\nencoder-decoder), query-aware contextualization,\nand instruction fine-tuning.\n4.1  Effect of Model Architecture\nThe  open  models  we  evaluated  are  all",
+              "similarity": 0.5671979348628455,
+              "page": 7,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=7"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-13",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "这篇论文使用 BAAI/bge-m3 时设置的向量维度是多少？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.5185148684886159,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.5074784314765042,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-76",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 76,
+              "content": "fine-tuning to the 13B seems to slightly reduce\nthis bias (10-point worst-case degradation), but\nthe bias remains significant. However, the 70B\nmodels with and without additional fine-tuning\nhave largely similar trends (showing both pri-\nmacy and recency bias), and additional fine-tuning\nminimally changes the positional bias severity.\n173",
+              "similarity": 0.4818788049190205,
+              "page": 17,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=17"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-14",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "论文使用 Qwen3-235B 得到的准确率是多少？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-29",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 29,
+              "content": "keys, changing the number of distractor key-value\npairs.\n3.2  Results and Discussion\nWe experiment with input contexts containing\n75, 140, and 300 key-value pairs (500 examples\neach). We use the same set of models as the\nmulti-document question answering experiments,\nsee§2.2 for more details.\nFigure 7 presents key-value retrieval perfor-\nmance. Claude-1.3 and Claude-1.3 (100K) do\nnearly perfectly on all evaluated input context\nlengths, but other models struggle, especially\nwhen  contexts  have  140  or  300  key-value\npairs—although the synthetic key-value retrieval\ntask only requires identifying exact match within\nthe input context, not all models achieve high\nperformance.\nSimilar to our multi-document QA results,\nGPT-3.5-Turbo,  GPT-3.5-Turbo  (16K),  and\nMPT-30B-Instruct have the lowest performance\nwhen they must access key-value pairs in the\nmiddle of their input context. LongChat-13B\n(16K) exhibits a different trend in the 140\nkey-value setting; we qualitatively observe that",
+              "similarity": 0.5009356618687216,
+              "page": 7,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=7"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.49370647690770075,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.4864976053106887,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-15",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "论文给出的 ChatGPT Plus 每月订阅价格是多少美元？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.5356775744663135,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.4564037691348533,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-29",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 29,
+              "content": "keys, changing the number of distractor key-value\npairs.\n3.2  Results and Discussion\nWe experiment with input contexts containing\n75, 140, and 300 key-value pairs (500 examples\neach). We use the same set of models as the\nmulti-document question answering experiments,\nsee§2.2 for more details.\nFigure 7 presents key-value retrieval perfor-\nmance. Claude-1.3 and Claude-1.3 (100K) do\nnearly perfectly on all evaluated input context\nlengths, but other models struggle, especially\nwhen  contexts  have  140  or  300  key-value\npairs—although the synthetic key-value retrieval\ntask only requires identifying exact match within\nthe input context, not all models achieve high\nperformance.\nSimilar to our multi-document QA results,\nGPT-3.5-Turbo,  GPT-3.5-Turbo  (16K),  and\nMPT-30B-Instruct have the lowest performance\nwhen they must access key-value pairs in the\nmiddle of their input context. LongChat-13B\n(16K) exhibits a different trend in the 140\nkey-value setting; we qualitatively observe that",
+              "similarity": 0.43010646138558056,
+              "page": 7,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=7"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "real-16",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "论文在实验中使用的 Supabase 项目 ID 是什么？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "lost-in-the-middle-22",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 22,
+              "content": "tokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of\nmulti-document QA experiments, finding similar results and\ntrends as other models (though GPT-4 has higher absolute\nperformance). Evaluating GPT-4 on the full multi-document\nQA and key-value retrieval experiments would cost upwards\nof $6000. See Appendix D for GPT-4 results and discussion.\nModelClosed-Book  Oracle\nLongChat-13B (16K)35.0%83.4%\nMPT-30B-Instruct31.5%81.9%\nGPT-3.5-Turbo56.1%88.3%\nGPT-3.5-Turbo (16K)56.0%88.6%\nClaude-1.348.3%76.1%\nClaude-1.3 (100K)48.2%76.4%\nTable 1: Closed-book and oracle accuracy of\nlanguage models on the multi-document question\nanswering task.\n2.3  Results and Discussion\nWe experiment with input contexts containing 10,\n20, and 30 total documents. Figure 5 presents\nmulti-document question answering performance\nwhen varying the position of relevant information",
+              "similarity": 0.4627906155565838,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "lost-in-the-middle-67",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 67,
+              "content": "and  Thomas  Scialom.  2023b.  Llama  2:\nOpen foundation and fine-tuned chat models.\nArXiv:2307.09288.\nAshish Vaswani, Noam Shazeer, Niki Parmar,\nJakob Uszkoreit, Llion Jones, Aidan N. Gomez,\nŁukasz Kaiser, and Illia Polosukhin. 2017.\nAttention is all you need. InProceedings of\nNeurIPS.\nSinong Wang, Belinda Z. Li, Madian Khabsa,\nHan  Fang,  and  Hao  Ma.  2020.  Lin-\nformer: Self-attention with linear complexity.\nArXiv:2006.04768.\nManzil  Zaheer,  Guru  Guruganesh,  Kumar\nAvinava  Dubey,  Joshua  Ainslie,  Chris\nAlberti,  Santiago  Ontanon,  Philip  Pham,\nAnirudh Ravula, Qifan Wang, Li Yang, and\nAmr Ahmed. 2020. Big Bird: Transformers for\nlonger sequences. InProceedings of NeurIPS.\n170",
+              "similarity": 0.45353218736537143,
+              "page": 14,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=14"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "lost-in-the-middle-21",
+              "document_id": "lost-in-the-middle",
+              "chunk_index": 21,
+              "content": "sequence length adaptation pre-training phase on\n50 billion tokens using 8192-token sequences.\nMPT-30B-Instruct uses ALiBi (Press et al., 2022)\nto represent positional information. We also eval-\nuate LongChat-13B (16K) (Li et al., 2023), which\nextends the LLaMA-13B (Touvron et al., 2023a)\ncontext window from 2048 to 16384 tokens by\nusing condensed rotary positional embeddings\nbefore fine-tuning with 16384-token sequences.\nClosed Models.We use the OpenAI API to\nexperiment with GPT-3.5-Turbo and GPT-3.5-\nTurbo (16K).\n5\nGPT-3.5-Turbo has a maximum\ncontext length of 4K tokens, and GPT-3.5-Turbo\n(16K) is a version with an extended maximum con-\ntext length of 16K tokens. We evaluate Claude-1.3\nand Claude-1.3 (100K) with the Anthropic API;\nClaude-1.3 has a maximum context length of 8K\ntokens, and Claude-1.3 (100K) has an extended\ncontext length of 100K tokens.\n6\n5\nWe use the0613OpenAI model versions.\n6\nWe  also  evaluate  GPT-4  (8K)  on  a  subset  of",
+              "similarity": 0.43742519821087616,
+              "page": 5,
+              "location_verified": true,
+              "url": "/api/papers/lost-in-the-middle/file?page=5"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        }
+      ]
+    }
+  ],
+  "rescored_at": "2026-11-23T12:14:54.141Z",
+  "scoring_version": "strict-v2-plus-mixed-refusal-diagnostics"
+}

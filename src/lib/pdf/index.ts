@@ -1,5 +1,5 @@
 import { parsePdfBuffer } from "./parse";
-import { chunkText } from "./chunk";
+import { chunkText, chunkPdfPages } from "./chunk";
 import { embedTexts, EMBEDDING_MODEL } from "@/lib/ai/embed";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
@@ -30,7 +30,7 @@ export async function runIndexPipeline(options: IndexPipelineOptions) {
   const parsed = await parsePdfBuffer(pdfBuffer);
   const title = parsed.info.title || options.fallbackTitle || "未知标题";
   await progress("chunking");
-  const chunks = await chunkText(parsed.text, {
+  const chunks = await chunkPdfPages(parsed.pages, {
     chunkSize: options.chunkSize ?? 1000,
     chunkOverlap: options.chunkOverlap ?? 200,
   });
@@ -50,6 +50,9 @@ export async function runIndexPipeline(options: IndexPipelineOptions) {
       metadata: {
         start_char: chunk.metadata.startChar, end_char: chunk.metadata.endChar,
         embedding_model: EMBEDDING_MODEL,
+        page: chunk.metadata.page,
+        page_start_char: chunk.metadata.pageStartChar, page_end_char: chunk.metadata.pageEndChar,
+        citation_version: 1,
       },
     })));
   }

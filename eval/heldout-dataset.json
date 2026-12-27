@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "kind": "heldout-by-document-2026-11-23",
+  "annotation_license": "CC0-1.0",
+  "documents": [
+    {
+      "id": "dpr",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "file": "papers/heldout/dpr.pdf",
+      "source": "https://aclanthology.org/2020.emnlp-main.550/"
+    },
+    {
+      "id": "fid",
+      "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+      "file": "papers/heldout/fid.pdf",
+      "source": "https://aclanthology.org/2021.eacl-main.74/"
+    },
+    {
+      "id": "sbert",
+      "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+      "file": "papers/heldout/sbert.pdf",
+      "source": "https://aclanthology.org/D19-1410/"
+    }
+  ],
+  "cases": [
+    {
+      "id": "dpr-01",
+      "document_id": "dpr",
+      "question": "DPR 论文作者列表中的第一位作者是谁？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Vladimir Karpukhin"
+        }
+      ],
+      "answer_patterns": [
+        "Vladimir.*Karpukhin"
+      ]
+    },
+    {
+      "id": "dpr-02",
+      "document_id": "dpr",
+      "question": "DPR 编码器输出的向量维度是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "d= 768."
+        }
+      ],
+      "answer_patterns": [
+        "768"
+      ]
+    },
+    {
+      "id": "dpr-03",
+      "document_id": "dpr",
+      "question": "DPR 如何计算问题与 passage 的相似度？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "using the dot product of their vectors"
+        }
+      ],
+      "answer_patterns": [
+        "点积|内积|dot product|inner product"
+      ]
+    },
+    {
+      "id": "dpr-04",
+      "document_id": "dpr",
+      "question": "DPR 使用哪个库建立 passage 的向量索引？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "index\nthem using FAISS"
+        }
+      ],
+      "answer_patterns": [
+        "FAISS"
+      ]
+    },
+    {
+      "id": "dpr-05",
+      "document_id": "dpr",
+      "question": "DPR 实验使用的英文 Wikipedia dump 是哪一天的？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Wikipedia dump from Dec. 20, 2018"
+        }
+      ],
+      "answer_patterns": [
+        "2018",
+        "12.*20|Dec.*20|十二月.*二十"
+      ]
+    },
+    {
+      "id": "dpr-06",
+      "document_id": "dpr",
+      "question": "DPR 将 Wikipedia 文章切成每段多少个词？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "blocks of 100 words"
+        }
+      ],
+      "answer_patterns": [
+        "100",
+        "词|word"
+      ]
+    },
+    {
+      "id": "dpr-07",
+      "document_id": "dpr",
+      "question": "DPR 预处理 Wikipedia 最终产生多少个 passages？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "21,015,324 passages"
+        }
+      ],
+      "answer_patterns": [
+        "21[,，]?015[,，]?324"
+      ]
+    },
+    {
+      "id": "dpr-08",
+      "document_id": "dpr",
+      "question": "DPR 取 BERT 哪个 token 的表示作为输出向量？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "representation at the[CLS]"
+        }
+      ],
+      "answer_patterns": [
+        "CLS"
+      ]
+    },
+    {
+      "id": "fid-01",
+      "document_id": "fid",
+      "question": "FiD 论文作者列表中第一位作者是谁？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Gautier Izacard"
+        }
+      ],
+      "answer_patterns": [
+        "Gautier.*Izacard"
+      ]
+    },
+    {
+      "id": "fid-02",
+      "document_id": "fid",
+      "question": "FiD 的 base 与 large 模型分别有多少参数？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "respectively 220M and 770M parameters"
+        }
+      ],
+      "answer_patterns": [
+        "220M|2\\.2.*亿|220.*百万",
+        "770M|7\\.7.*亿|770.*百万"
+      ]
+    },
+    {
+      "id": "fid-03",
+      "document_id": "fid",
+      "question": "FiD 默认检索多少个 passages，并将每段截到多少 word pieces？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "retrieve 100 passages (un-\nless said otherwise), and truncate them to 250 word"
+        }
+      ],
+      "answer_patterns": [
+        "100",
+        "250"
+      ]
+    },
+    {
+      "id": "fid-04",
+      "document_id": "fid",
+      "question": "FiD 训练使用的恒定学习率是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "stant learning rate of10\n−4"
+        }
+      ],
+      "answer_patterns": [
+        "10.?[−-]4|0\\.0001|1e-?4|10\\^\\{?-4"
+      ]
+    },
+    {
+      "id": "fid-05",
+      "document_id": "fid",
+      "question": "FiD 训练的 batch size 是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "with a batch size of 64"
+        }
+      ],
+      "answer_patterns": [
+        "64"
+      ]
+    },
+    {
+      "id": "fid-06",
+      "document_id": "fid",
+      "question": "FiD 训练用了多少张 GPU，型号和单卡显存是什么？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "using 64 Tesla V100 32Gb"
+        }
+      ],
+      "answer_patterns": [
+        "64",
+        "V100",
+        "32"
+      ]
+    },
+    {
+      "id": "fid-07",
+      "document_id": "fid",
+      "question": "FiD 在 NQ、TriviaQA 和 SQuAD 上分别使用什么检索器？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "passages are retrieved with DPR for NQ\nand TriviaQA, and with BM25 for SQuAD"
+        }
+      ],
+      "answer_patterns": [
+        "DPR",
+        "BM25",
+        "SQuAD"
+      ]
+    },
+    {
+      "id": "fid-08",
+      "document_id": "fid",
+      "question": "Fusion-in-Decoder 在编码器还是解码器阶段融合多段证据？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "performs evidence fusion in the decoder only"
+        }
+      ],
+      "answer_patterns": [
+        "解码|decoder"
+      ]
+    },
+    {
+      "id": "sbert-01",
+      "document_id": "sbert",
+      "question": "Sentence-BERT 的第一作者是谁？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Nils Reimers and Iryna Gurevych"
+        }
+      ],
+      "answer_patterns": [
+        "Nils.*Reimers"
+      ]
+    },
+    {
+      "id": "sbert-02",
+      "document_id": "sbert",
+      "question": "SBERT 默认使用哪种 pooling 策略？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "uration isMEAN."
+        }
+      ],
+      "answer_patterns": [
+        "MEAN|均值|平均"
+      ]
+    },
+    {
+      "id": "sbert-03",
+      "document_id": "sbert",
+      "question": "论文所用 SNLI 和 MultiNLI 分别包含多少 sentence pairs？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "lection of 570,000 sentence pairs"
+        },
+        {
+          "page": 4,
+          "quote": "MultiNLI  contains  430,000  sentence  pairs"
+        }
+      ],
+      "answer_patterns": [
+        "570[,，]?000|57.*万",
+        "430[,，]?000|43.*万"
+      ]
+    },
+    {
+      "id": "sbert-04",
+      "document_id": "sbert",
+      "question": "SBERT 的 triplet loss 实验使用什么距离，margin 设为多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "we use Euclidean distance and we set"
+        }
+      ],
+      "answer_patterns": [
+        "欧氏|Euclidean",
+        "1"
+      ]
+    },
+    {
+      "id": "sbert-05",
+      "document_id": "sbert",
+      "question": "SBERT 训练的 batch size 和 Adam learning rate 分别是多少？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "batch-size  of  16,  Adam  optimizer  with\nlearning  rate2e−5"
+        }
+      ],
+      "answer_patterns": [
+        "16",
+        "2e.?[−-]5|0\\.00002|2.*10.*[−-]5"
+      ]
+    },
+    {
+      "id": "sbert-06",
+      "document_id": "sbert",
+      "question": "SBERT 在 NLI 数据上的分类目标训练了几个 epoch？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "classifier  objective  function  for  one  epoch"
+        }
+      ],
+      "answer_patterns": [
+        "1|一|one"
+      ]
+    },
+    {
+      "id": "sbert-07",
+      "document_id": "sbert",
+      "question": "摘要中寻找最相似句子对的耗时从 BERT 的多久降到 SBERT 的多久？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "effort for finding the most similar pair from 65"
+        }
+      ],
+      "answer_patterns": [
+        "65",
+        "5",
+        "小时|hour",
+        "秒|second"
+      ]
+    },
+    {
+      "id": "sbert-08",
+      "document_id": "sbert",
+      "question": "Sentence-BERT 文中估计 BERT 计算全部句子对时使用的 GPU 型号是什么？",
+      "answerable": true,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "On a modern V100 GPU"
+        }
+      ],
+      "answer_patterns": [
+        "V100"
+      ]
+    },
+    {
+      "id": "dpr-09",
+      "document_id": "dpr",
+      "question": "这篇论文使用 Qwen3-235B 的实验准确率是多少？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "dpr-10",
+      "document_id": "dpr",
+      "question": "这篇论文给出的 Supabase Storage bucket 名称是什么？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "fid-09",
+      "document_id": "fid",
+      "question": "这篇论文使用 Qwen3-235B 的实验准确率是多少？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "fid-10",
+      "document_id": "fid",
+      "question": "这篇论文给出的 Supabase Storage bucket 名称是什么？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "sbert-09",
+      "document_id": "sbert",
+      "question": "这篇论文使用 Qwen3-235B 的实验准确率是多少？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    },
+    {
+      "id": "sbert-10",
+      "document_id": "sbert",
+      "question": "这篇论文给出的 Supabase Storage bucket 名称是什么？",
+      "answerable": false,
+      "evidence": [],
+      "answer_patterns": []
+    }
+  ]
+}

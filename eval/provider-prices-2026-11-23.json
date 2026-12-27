@@ -1,0 +1,62 @@
+{
+  "source": "https://www.siliconflow.cn/pricing",
+  "retrieved_date": "2026-11-23",
+  "page_sha256": "5eeb1b87865730f33092ecd602e9c3cb1a1626b1146ea3609959197f4a480f05",
+  "models": [
+    {
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "currency": "¥",
+      "price": "0",
+      "pricing": [
+        {
+          "price": "0",
+          "specification": "prompt",
+          "unitOfGood": "/ M Tokens"
+        },
+        {
+          "price": "0",
+          "specification": "completion",
+          "unitOfGood": "/ M Tokens"
+        }
+      ],
+      "unit": "/ M Tokens"
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "currency": "¥",
+      "price": "0",
+      "pricing": [
+        {
+          "price": "0",
+          "specification": "completion",
+          "unitOfGood": "/ M Tokens"
+        },
+        {
+          "price": "0",
+          "specification": "prompt",
+          "unitOfGood": "/ M Tokens"
+        }
+      ],
+      "unit": "/ M Tokens"
+    },
+    {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "currency": "¥",
+      "price": "0",
+      "pricing": [
+        {
+          "price": "0",
+          "specification": "completion",
+          "unitOfGood": "/ M Tokens"
+        },
+        {
+          "price": "0",
+          "specification": "prompt",
+          "unitOfGood": "/ M Tokens"
+        }
+      ],
+      "unit": "/ M Tokens"
+    }
+  ],
+  "note": "Published list-price estimate, not an account invoice. Provider billing or account terms may differ."
+}

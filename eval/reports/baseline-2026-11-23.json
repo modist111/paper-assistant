@@ -1,0 +1,2601 @@
+{
+  "generated_at": "2026-11-23T09:10:09.271Z",
+  "mode": "live-model-api",
+  "dataset_kind": "original-synthetic-smoke",
+  "dataset_sha256": "d75ca37629be91f444d814837b89cb84e6dead0ee11d7fe9b10ec07183672a5f",
+  "files": [
+    {
+      "id": "atlas",
+      "sha256": "9b1b4e076975be69d57ce2c048d148945e1b33b03f0d63946bc76b43d2b617f0",
+      "pages": 4,
+      "chunks": 4
+    },
+    {
+      "id": "harbor",
+      "sha256": "e85d05d41c681edc6ce96545e90ad2c403d1b26ff077392bf300dcc0cf182dce",
+      "pages": 4,
+      "chunks": 4
+    },
+    {
+      "id": "cedar",
+      "sha256": "c436899c675dfafdb7a0a0ae752069f91d2cea7f4cb21719f9b6a99f227f0a17",
+      "pages": 4,
+      "chunks": 4
+    }
+  ],
+  "embedding_model": "BAAI/bge-m3",
+  "embedding_dimensions": 1024,
+  "llm_model": "Qwen/Qwen2.5-7B-Instruct",
+  "embedding_ms": 958,
+  "prompt_sha256": "5a9fbb0b8379806f68f93218deb6fb1ff5062413ea948c1c0d6dd0e8d7d53b6a",
+  "scope": "Local exact cosine search with production PDF/chunk/prompt/citation code; excludes hosted pgvector ANN, auth, network streaming and browser rendering. Candidate retrieval only; generation evaluated on baseline only.",
+  "limitations": "Original synthetic smoke set, not a public held-out benchmark. Pattern and refusal checks are heuristics; gold quote citation matches are not semantic entailment. Latencies exclude shared embedding and are not production percentiles.",
+  "results": [
+    {
+      "config": {
+        "name": "baseline-k5-t060",
+        "k": 5,
+        "threshold": 0.6
+      },
+      "generation": true,
+      "summary": {
+        "cases": 24,
+        "answerable": 18,
+        "unanswerable": 6,
+        "errors": 0,
+        "recall_at_k": 0.7222222222222222,
+        "mrr": 0.7222222222222222,
+        "answer_pattern_accuracy": 0.6666666666666666,
+        "refusal_accuracy": 1,
+        "false_refusal_rate": 0.3333333333333333,
+        "refusal_language_rate": 0.3333333333333333,
+        "answer_pattern_match_rate": 0.6666666666666666,
+        "mixed_answer_refusal_count": 0,
+        "citation_id_validity": 1,
+        "citation_evidence_precision": 0.8666666666666667,
+        "cited_evidence_recall": 0.7222222222222222,
+        "answered_without_citation": 0,
+        "failure_counts": {
+          "pass": 18,
+          "evidence_underuse": 1,
+          "retrieval_miss": 5
+        }
+      },
+      "rows": [
+        {
+          "id": "a1",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Atlas 的语料包含多少篇论文和多少个问题？",
+          "expected_evidence": [
+            {
+              "page": 1,
+              "quote": "240 research papers and 1200 manually annotated questions"
+            }
+          ],
+          "expected_patterns": [
+            "240",
+            "1200"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.7107991705298404,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            }
+          ],
+          "answer": "Atlas 的语料包含 240 篇论文和 1200 个问题。[S1]",
+          "latency_ms": 1504,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "a2",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Atlas 使用什么 embedding 模型，输出多少维？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "BAAI/bge-m3 embedding model with 1024 output dimensions"
+            }
+          ],
+          "expected_patterns": [
+            "bge-m3",
+            "1024"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.6871927705450288,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            }
+          ],
+          "answer": "Atlas 使用 BAAI/bge-m3 embedding 模型，输出 1024 维。[S1]",
+          "latency_ms": 665,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "a3",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Atlas 的分块大小和重叠是多少？单位是什么？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "1000 characters with a target overlap of 200 characters"
+            }
+          ],
+          "expected_patterns": [
+            "1000",
+            "200",
+            "字符|characters"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.652624259533781,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            }
+          ],
+          "answer": "Atlas 的分块大小是 1000 字符 [S1]，重叠大小是 200 字符 [S1]。单位是字符 [S1]。",
+          "latency_ms": 1289,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "a4",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "重排序前后 Recall@5 分别是多少？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "vector retrieval achieved Recall@5 of 0.72"
+            },
+            {
+              "page": 3,
+              "quote": "Adding a reranker increased Recall@5 to 0.81"
+            }
+          ],
+          "expected_patterns": [
+            "0\\.72|72%",
+            "0\\.81|81%"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-2",
+              "document_id": "atlas",
+              "chunk_index": 2,
+              "content": "Atlas Retrieval\nOn the held-out split, vector retrieval achieved Recall@5 of 0.72.\nAdding a reranker increased Recall@5 to 0.81 while median retrieval latency rose from 45 ms to 78\nms.\nThe evaluation counted each annotated evidence item separately and averaged recall across\nanswerable questions.\nThe reranker experiment used the same corpus and questions as the baseline. Answer quality was\nevaluated separately and was not inferred from retrieval recall.\nLatency numbers belong to this fictional experiment only; they are not measurements of Paper\nAssistant or a hosted service.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.6058707990727307,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=3"
+            }
+          ],
+          "answer": "根据提供的论文片段，无法确定重排序前的 Recall@5 分是多少。[S1] 中只提到了重排序后 Recall@5 的值为 0.81。",
+          "latency_ms": 1030,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "evidence_underuse"
+        },
+        {
+          "id": "a5",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Atlas 支持扫描图片 PDF 的 OCR 吗？",
+          "expected_evidence": [
+            {
+              "page": 4,
+              "quote": "does not support OCR for scanned image-only PDFs"
+            }
+          ],
+          "expected_patterns": [
+            "不支持|does not support"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-3",
+              "document_id": "atlas",
+              "chunk_index": 3,
+              "content": "Atlas Retrieval\nAtlas does not support OCR for scanned image-only PDFs.\nThe released note does not specify a GPU model or monetary API cost.\nThe authors identify table extraction and two-column reading order as unresolved limitations.\nThe benchmark cannot establish production-scale throughput. The sample is small and the synthetic\ndocuments do not represent every scientific domain.\nThis is an original synthetic fixture for testing a software pipeline, not a published scientific result.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.7128638422891298,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=4"
+            }
+          ],
+          "answer": "根据提供的论文片段，Atlas 不支持扫描图片 PDF 的 OCR。[S1]",
+          "latency_ms": 913,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "a6",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Atlas 最多检索几个片段，相似度阈值是多少？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "at most five evidence chunks and uses a cosine similarity threshold of 0.60"
+            }
+          ],
+          "expected_patterns": [
+            "5|五|five",
+            "0\\.6|60%"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.6836211724942073,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.6398080411005642,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            }
+          ],
+          "answer": "Atlas 最多检索五个片段 [S1]，相似度阈值为 0.60 [S1]。",
+          "latency_ms": 1026,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "h1",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "Harbor 空闲时多久轮询一次？",
+          "expected_evidence": [
+            {
+              "page": 1,
+              "quote": "polls for pending work every five seconds"
+            }
+          ],
+          "expected_patterns": [
+            "5|五|five"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-1",
+              "document_id": "harbor",
+              "chunk_index": 1,
+              "content": "Harbor Indexing\nEach claimed job receives a two-minute lease and a new random lease token.\nThe worker sends a heartbeat every thirty seconds to renew the lease.\nA single indexing attempt has a five-minute application deadline.\nExpired jobs can be reclaimed, but an old worker must not overwrite the result of a replacement\nworker. Publication checks the current token and lease expiry inside the database.\nA lease can prevent stale publication without preventing every duplicated external API call.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.6101709491594602,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=2"
+            }
+          ],
+          "answer": "根据提供的论文片段，无法确定 Harbor 空闲时多久轮询一次。[S1] 中提到的工作发送心跳以续租，并没有提及空闲时的轮询机制。",
+          "latency_ms": 1245,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "h2",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Harbor 的租约有效期和心跳间隔是多少？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "two-minute lease"
+            },
+            {
+              "page": 2,
+              "quote": "heartbeat every thirty seconds"
+            }
+          ],
+          "expected_patterns": [
+            "2|两|二|two",
+            "30|三十|thirty"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-1",
+              "document_id": "harbor",
+              "chunk_index": 1,
+              "content": "Harbor Indexing\nEach claimed job receives a two-minute lease and a new random lease token.\nThe worker sends a heartbeat every thirty seconds to renew the lease.\nA single indexing attempt has a five-minute application deadline.\nExpired jobs can be reclaimed, but an old worker must not overwrite the result of a replacement\nworker. Publication checks the current token and lease expiry inside the database.\nA lease can prevent stale publication without preventing every duplicated external API call.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.6111818860650701,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=2"
+            }
+          ],
+          "answer": "Harbor 的租约有效期是两分钟 [S1]，心跳间隔是三十秒 [S1]。",
+          "latency_ms": 1958,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "h3",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "索引最多尝试几次，包含第一次吗？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "three attempts including the initial attempt"
+            }
+          ],
+          "expected_patterns": [
+            "3|三|three",
+            "包含|包括|including"
+          ],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "h4",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "临时失败后前两次等待时间分别是多少？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "ten seconds after the first attempt and twenty seconds after the second attempt"
+            }
+          ],
+          "expected_patterns": [
+            "10|十|ten",
+            "20|二十|twenty"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-2",
+              "document_id": "harbor",
+              "chunk_index": 2,
+              "content": "Harbor Indexing\nHarbor allows at most three attempts including the initial attempt.\nTemporary failures wait ten seconds after the first attempt and twenty seconds after the second\nattempt.\nInvalid credentials and embedding dimension mismatches are permanent errors that require\nconfiguration changes.\nThe task restarts the entire document after failure; it does not resume from the last completed text\nchunk.\nThe note makes no claim that an external model request executes exactly once.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.629676625658902,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=3"
+            }
+          ],
+          "answer": "根据提供的论文片段，前两次等待时间分别是10秒和20秒。[S1]",
+          "latency_ms": 2279,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "h5",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "索引失败后是从已完成的分块继续吗？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "restarts the entire document after failure"
+            }
+          ],
+          "expected_patterns": [
+            "整篇|整个|全文|entire"
+          ],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "h6",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "service role 是否会绕过 RLS？",
+          "expected_evidence": [
+            {
+              "page": 4,
+              "quote": "service-role client can bypass RLS"
+            }
+          ],
+          "expected_patterns": [
+            "绕过|bypass"
+          ],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "c1",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Cedar 的英文问题和中文问题各有多少？",
+          "expected_evidence": [
+            {
+              "page": 1,
+              "quote": "160 English questions and 160 Chinese questions"
+            }
+          ],
+          "expected_patterns": [
+            "160"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-0",
+              "document_id": "cedar",
+              "chunk_index": 0,
+              "content": "Cedar Search\nCedar evaluates multilingual retrieval on a collection of 80 technical manuals.\nThe evaluation set contains 160 English questions and 160 Chinese questions.\nThe collection includes repeated headings to test whether citations retain the correct physical PDF\npage.\nA citation must point to a retrieved chunk from the selected document. An identifier that exists does\nnot prove that a claim is supported.\nEvidence annotations include exact quotations rather than only page labels so that an unrelated\nparagraph on the correct page is not counted as a hit.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.6371208881678513,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=1"
+            }
+          ],
+          "answer": "根据提供的论文片段，Cedar 的英文问题有 160 个，中文问题也有 160 个。[S1]",
+          "latency_ms": 942,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "c2",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Cedar 中关键词和混合检索的 MRR 各是多少？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "keyword-only baseline achieved an MRR of 0.54"
+            },
+            {
+              "page": 2,
+              "quote": "Hybrid keyword and dense retrieval achieved an MRR of 0.68"
+            }
+          ],
+          "expected_patterns": [
+            "0\\.54",
+            "0\\.68"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-1",
+              "document_id": "cedar",
+              "chunk_index": 1,
+              "content": "Cedar Search\nThe keyword-only baseline achieved an MRR of 0.54.\nHybrid keyword and dense retrieval achieved an MRR of 0.68.\nThe comparison keeps the document collection and evaluation questions fixed across retrieval\nmethods.\nMRR uses the reciprocal rank of the first relevant retrieved item, then averages across answerable\nquestions.\nA threshold can reduce irrelevant evidence but may also remove useful evidence. Parameters\nshould be chosen on development data.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.7632066631199202,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=2"
+            }
+          ],
+          "answer": "Cedar 中关键词检索的 MRR 是 0.54 [S1]。Cedar 中关键词和密集检索的混合检索的 MRR 是 0.68 [S1]。",
+          "latency_ms": 1136,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "c3",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Cedar 对不可回答问题的拒答准确率是多少？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "refusal accuracy of 0.90"
+            }
+          ],
+          "expected_patterns": [
+            "0\\.9|90%"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-2",
+              "document_id": "cedar",
+              "chunk_index": 2,
+              "content": "Cedar Search\nFor unanswerable questions, Cedar reports refusal accuracy of 0.90.\nA false refusal occurs when the system refuses a question that has annotated supporting evidence.\nCitation identifier validity is measured separately from citation evidence precision.\nThe identifier check detects references outside the supplied evidence list. The evidence check\ncompares cited quotations with human annotations, and still is not a general semantic proof.\nA heuristic refusal detector can misclassify mixed answers containing both claims and uncertainty.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.6932961433189928,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=3"
+            }
+          ],
+          "answer": "Cedar 对不可回答问题的拒答准确率是 0.90。[S1]",
+          "latency_ms": 597,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "c4",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Cedar 将原始回答和逐题结果保存为什么格式？",
+          "expected_evidence": [
+            {
+              "page": 4,
+              "quote": "per-question latency in JSON reports"
+            }
+          ],
+          "expected_patterns": [
+            "JSON"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.654970614863473,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            }
+          ],
+          "answer": "Cedar 将原始回答和逐题结果保存在 JSON 格式的报告中。[S1]",
+          "latency_ms": 725,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "c5",
+          "answerable": true,
+          "recall_at_k": 0,
+          "reciprocal_rank": 0,
+          "answer_pattern_pass": false,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": 0,
+          "error": null,
+          "question": "什么叫 false refusal？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "refuses a question that has annotated supporting evidence"
+            }
+          ],
+          "expected_patterns": [
+            "有.*证据|有.*依据|has.*evidence"
+          ],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": false,
+          "mixed_answer_refusal": false,
+          "failure_category": "retrieval_miss"
+        },
+        {
+          "id": "c6",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": true,
+          "refused": false,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 1,
+          "cited_evidence_recall": 1,
+          "error": null,
+          "question": "Cedar 的测试文档使用什么许可？",
+          "expected_evidence": [
+            {
+              "page": 4,
+              "quote": "released under CC0"
+            }
+          ],
+          "expected_patterns": [
+            "CC0"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.6043355497320247,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            }
+          ],
+          "answer": "根据提供的论文片段，Cedar 的测试文档使用 CC0 许可。[S1]",
+          "latency_ms": 614,
+          "answer_pattern_match": true,
+          "mixed_answer_refusal": false,
+          "failure_category": "pass"
+        },
+        {
+          "id": "a7",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Atlas 实验使用的 GPU 具体型号是什么？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        },
+        {
+          "id": "a8",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Atlas 每月 API 费用是多少人民币？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        },
+        {
+          "id": "h7",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Harbor 公网生产环境的最高并发用户数量是多少？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        },
+        {
+          "id": "h8",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Harbor 使用的 Redis 版本号是什么？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        },
+        {
+          "id": "c7",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "not_applicable",
+            "cited_ids": [],
+            "invalid_ids": []
+          },
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Cedar 作者的电子邮箱地址是什么？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [],
+          "answer": "根据提供的论文片段，无法回答此问题。",
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        },
+        {
+          "id": "c8",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": true,
+          "citation_check": {
+            "status": "valid",
+            "cited_ids": [
+              "S1"
+            ],
+            "invalid_ids": []
+          },
+          "citation_id_count": 1,
+          "valid_citation_count": 1,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Cedar 使用的 embedding 模型训练数据有哪些？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.6254007391628263,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            }
+          ],
+          "answer": "根据提供的论文片段，无法确定 Cedar 使用的 embedding 模型训练数据有哪些。[S1]",
+          "latency_ms": 707,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "pass"
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "candidate-k3-t040",
+        "k": 3,
+        "threshold": 0.4
+      },
+      "generation": false,
+      "summary": {
+        "cases": 24,
+        "answerable": 18,
+        "unanswerable": 6,
+        "errors": 0,
+        "recall_at_k": 1,
+        "mrr": 0.9629629629629629,
+        "answer_pattern_accuracy": null,
+        "refusal_accuracy": null,
+        "false_refusal_rate": null,
+        "refusal_language_rate": null,
+        "answer_pattern_match_rate": null,
+        "mixed_answer_refusal_count": null,
+        "citation_id_validity": null,
+        "citation_evidence_precision": null,
+        "cited_evidence_recall": null,
+        "answered_without_citation": null,
+        "failure_counts": {
+          "not_evaluated": 24
+        }
+      },
+      "rows": [
+        {
+          "id": "a1",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Atlas 的语料包含多少篇论文和多少个问题？",
+          "expected_evidence": [
+            {
+              "page": 1,
+              "quote": "240 research papers and 1200 manually annotated questions"
+            }
+          ],
+          "expected_patterns": [
+            "240",
+            "1200"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.7107991705298404,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.5995427156423347,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "atlas-3",
+              "document_id": "atlas",
+              "chunk_index": 3,
+              "content": "Atlas Retrieval\nAtlas does not support OCR for scanned image-only PDFs.\nThe released note does not specify a GPU model or monetary API cost.\nThe authors identify table extraction and two-column reading order as unresolved limitations.\nThe benchmark cannot establish production-scale throughput. The sample is small and the synthetic\ndocuments do not represent every scientific domain.\nThis is an original synthetic fixture for testing a software pipeline, not a published scientific result.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.5256544806536272,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=4"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "a2",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Atlas 使用什么 embedding 模型，输出多少维？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "BAAI/bge-m3 embedding model with 1024 output dimensions"
+            }
+          ],
+          "expected_patterns": [
+            "bge-m3",
+            "1024"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.6871927705450288,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5542653030124377,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "atlas-3",
+              "document_id": "atlas",
+              "chunk_index": 3,
+              "content": "Atlas Retrieval\nAtlas does not support OCR for scanned image-only PDFs.\nThe released note does not specify a GPU model or monetary API cost.\nThe authors identify table extraction and two-column reading order as unresolved limitations.\nThe benchmark cannot establish production-scale throughput. The sample is small and the synthetic\ndocuments do not represent every scientific domain.\nThis is an original synthetic fixture for testing a software pipeline, not a published scientific result.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.5540423288635237,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=4"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "a3",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Atlas 的分块大小和重叠是多少？单位是什么？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "1000 characters with a target overlap of 200 characters"
+            }
+          ],
+          "expected_patterns": [
+            "1000",
+            "200",
+            "字符|characters"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.652624259533781,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5712772372907714,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "atlas-2",
+              "document_id": "atlas",
+              "chunk_index": 2,
+              "content": "Atlas Retrieval\nOn the held-out split, vector retrieval achieved Recall@5 of 0.72.\nAdding a reranker increased Recall@5 to 0.81 while median retrieval latency rose from 45 ms to 78\nms.\nThe evaluation counted each annotated evidence item separately and averaged recall across\nanswerable questions.\nThe reranker experiment used the same corpus and questions as the baseline. Answer quality was\nevaluated separately and was not inferred from retrieval recall.\nLatency numbers belong to this fictional experiment only; they are not measurements of Paper\nAssistant or a hosted service.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.5266012792469734,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=3"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "a4",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "重排序前后 Recall@5 分别是多少？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "vector retrieval achieved Recall@5 of 0.72"
+            },
+            {
+              "page": 3,
+              "quote": "Adding a reranker increased Recall@5 to 0.81"
+            }
+          ],
+          "expected_patterns": [
+            "0\\.72|72%",
+            "0\\.81|81%"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-2",
+              "document_id": "atlas",
+              "chunk_index": 2,
+              "content": "Atlas Retrieval\nOn the held-out split, vector retrieval achieved Recall@5 of 0.72.\nAdding a reranker increased Recall@5 to 0.81 while median retrieval latency rose from 45 ms to 78\nms.\nThe evaluation counted each annotated evidence item separately and averaged recall across\nanswerable questions.\nThe reranker experiment used the same corpus and questions as the baseline. Answer quality was\nevaluated separately and was not inferred from retrieval recall.\nLatency numbers belong to this fictional experiment only; they are not measurements of Paper\nAssistant or a hosted service.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.6058707990727307,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=3"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.5091151060591097,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.4628530209320359,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "a5",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Atlas 支持扫描图片 PDF 的 OCR 吗？",
+          "expected_evidence": [
+            {
+              "page": 4,
+              "quote": "does not support OCR for scanned image-only PDFs"
+            }
+          ],
+          "expected_patterns": [
+            "不支持|does not support"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-3",
+              "document_id": "atlas",
+              "chunk_index": 3,
+              "content": "Atlas Retrieval\nAtlas does not support OCR for scanned image-only PDFs.\nThe released note does not specify a GPU model or monetary API cost.\nThe authors identify table extraction and two-column reading order as unresolved limitations.\nThe benchmark cannot establish production-scale throughput. The sample is small and the synthetic\ndocuments do not represent every scientific domain.\nThis is an original synthetic fixture for testing a software pipeline, not a published scientific result.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.7128638422891298,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=4"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5859594921585025,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.5846456776881063,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "a6",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Atlas 最多检索几个片段，相似度阈值是多少？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "at most five evidence chunks and uses a cosine similarity threshold of 0.60"
+            }
+          ],
+          "expected_patterns": [
+            "5|五|five",
+            "0\\.6|60%"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.6836211724942073,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.6398080411005642,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "atlas-3",
+              "document_id": "atlas",
+              "chunk_index": 3,
+              "content": "Atlas Retrieval\nAtlas does not support OCR for scanned image-only PDFs.\nThe released note does not specify a GPU model or monetary API cost.\nThe authors identify table extraction and two-column reading order as unresolved limitations.\nThe benchmark cannot establish production-scale throughput. The sample is small and the synthetic\ndocuments do not represent every scientific domain.\nThis is an original synthetic fixture for testing a software pipeline, not a published scientific result.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.5622357904513483,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=4"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "h1",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Harbor 空闲时多久轮询一次？",
+          "expected_evidence": [
+            {
+              "page": 1,
+              "quote": "polls for pending work every five seconds"
+            }
+          ],
+          "expected_patterns": [
+            "5|五|five"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-1",
+              "document_id": "harbor",
+              "chunk_index": 1,
+              "content": "Harbor Indexing\nEach claimed job receives a two-minute lease and a new random lease token.\nThe worker sends a heartbeat every thirty seconds to renew the lease.\nA single indexing attempt has a five-minute application deadline.\nExpired jobs can be reclaimed, but an old worker must not overwrite the result of a replacement\nworker. Publication checks the current token and lease expiry inside the database.\nA lease can prevent stale publication without preventing every duplicated external API call.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.6101709491594602,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=2"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "harbor-2",
+              "document_id": "harbor",
+              "chunk_index": 2,
+              "content": "Harbor Indexing\nHarbor allows at most three attempts including the initial attempt.\nTemporary failures wait ten seconds after the first attempt and twenty seconds after the second\nattempt.\nInvalid credentials and embedding dimension mismatches are permanent errors that require\nconfiguration changes.\nThe task restarts the entire document after failure; it does not resume from the last completed text\nchunk.\nThe note makes no claim that an external model request executes exactly once.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.5756632146066298,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=3"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "harbor-0",
+              "document_id": "harbor",
+              "chunk_index": 0,
+              "content": "Harbor Indexing\nHarbor is a durable document indexing worker backed by PostgreSQL.\nA document record and its queued indexing job are created in the same database transaction.\nAn independent worker polls for pending work every five seconds when idle.\nObject storage is outside the database transaction. A failed metadata write requires compensating\ndeletion of the uploaded file.\nA successful upload means the task has been registered; it does not mean the document is ready\nfor question answering.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5409981663721952,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=1"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "h2",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Harbor 的租约有效期和心跳间隔是多少？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "two-minute lease"
+            },
+            {
+              "page": 2,
+              "quote": "heartbeat every thirty seconds"
+            }
+          ],
+          "expected_patterns": [
+            "2|两|二|two",
+            "30|三十|thirty"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-1",
+              "document_id": "harbor",
+              "chunk_index": 1,
+              "content": "Harbor Indexing\nEach claimed job receives a two-minute lease and a new random lease token.\nThe worker sends a heartbeat every thirty seconds to renew the lease.\nA single indexing attempt has a five-minute application deadline.\nExpired jobs can be reclaimed, but an old worker must not overwrite the result of a replacement\nworker. Publication checks the current token and lease expiry inside the database.\nA lease can prevent stale publication without preventing every duplicated external API call.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.6111818860650701,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=2"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "harbor-0",
+              "document_id": "harbor",
+              "chunk_index": 0,
+              "content": "Harbor Indexing\nHarbor is a durable document indexing worker backed by PostgreSQL.\nA document record and its queued indexing job are created in the same database transaction.\nAn independent worker polls for pending work every five seconds when idle.\nObject storage is outside the database transaction. A failed metadata write requires compensating\ndeletion of the uploaded file.\nA successful upload means the task has been registered; it does not mean the document is ready\nfor question answering.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5394006620153028,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=1"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "harbor-2",
+              "document_id": "harbor",
+              "chunk_index": 2,
+              "content": "Harbor Indexing\nHarbor allows at most three attempts including the initial attempt.\nTemporary failures wait ten seconds after the first attempt and twenty seconds after the second\nattempt.\nInvalid credentials and embedding dimension mismatches are permanent errors that require\nconfiguration changes.\nThe task restarts the entire document after failure; it does not resume from the last completed text\nchunk.\nThe note makes no claim that an external model request executes exactly once.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.533163831248195,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=3"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "h3",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "索引最多尝试几次，包含第一次吗？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "three attempts including the initial attempt"
+            }
+          ],
+          "expected_patterns": [
+            "3|三|three",
+            "包含|包括|including"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-2",
+              "document_id": "harbor",
+              "chunk_index": 2,
+              "content": "Harbor Indexing\nHarbor allows at most three attempts including the initial attempt.\nTemporary failures wait ten seconds after the first attempt and twenty seconds after the second\nattempt.\nInvalid credentials and embedding dimension mismatches are permanent errors that require\nconfiguration changes.\nThe task restarts the entire document after failure; it does not resume from the last completed text\nchunk.\nThe note makes no claim that an external model request executes exactly once.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.5866564354486837,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=3"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "harbor-1",
+              "document_id": "harbor",
+              "chunk_index": 1,
+              "content": "Harbor Indexing\nEach claimed job receives a two-minute lease and a new random lease token.\nThe worker sends a heartbeat every thirty seconds to renew the lease.\nA single indexing attempt has a five-minute application deadline.\nExpired jobs can be reclaimed, but an old worker must not overwrite the result of a replacement\nworker. Publication checks the current token and lease expiry inside the database.\nA lease can prevent stale publication without preventing every duplicated external API call.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.47565572321484595,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=2"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "harbor-3",
+              "document_id": "harbor",
+              "chunk_index": 3,
+              "content": "Harbor Indexing\nThe completed text chunks and ready state are published in one database transaction.\nUsers can read only their own documents and chunks under row-level security policies.\nA service-role client can bypass RLS and therefore requires explicit ownership checks on the server.\nThe application does not expose privileged credentials to browsers. Private file access is checked\nagainst document ownership before issuing short-lived signed links.\nThe note does not measure public production uptime or report a maximum concurrent user count.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.446051845232761,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=4"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "h4",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "临时失败后前两次等待时间分别是多少？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "ten seconds after the first attempt and twenty seconds after the second attempt"
+            }
+          ],
+          "expected_patterns": [
+            "10|十|ten",
+            "20|二十|twenty"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-2",
+              "document_id": "harbor",
+              "chunk_index": 2,
+              "content": "Harbor Indexing\nHarbor allows at most three attempts including the initial attempt.\nTemporary failures wait ten seconds after the first attempt and twenty seconds after the second\nattempt.\nInvalid credentials and embedding dimension mismatches are permanent errors that require\nconfiguration changes.\nThe task restarts the entire document after failure; it does not resume from the last completed text\nchunk.\nThe note makes no claim that an external model request executes exactly once.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.629676625658902,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=3"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "harbor-1",
+              "document_id": "harbor",
+              "chunk_index": 1,
+              "content": "Harbor Indexing\nEach claimed job receives a two-minute lease and a new random lease token.\nThe worker sends a heartbeat every thirty seconds to renew the lease.\nA single indexing attempt has a five-minute application deadline.\nExpired jobs can be reclaimed, but an old worker must not overwrite the result of a replacement\nworker. Publication checks the current token and lease expiry inside the database.\nA lease can prevent stale publication without preventing every duplicated external API call.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.5170435585683306,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=2"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "harbor-0",
+              "document_id": "harbor",
+              "chunk_index": 0,
+              "content": "Harbor Indexing\nHarbor is a durable document indexing worker backed by PostgreSQL.\nA document record and its queued indexing job are created in the same database transaction.\nAn independent worker polls for pending work every five seconds when idle.\nObject storage is outside the database transaction. A failed metadata write requires compensating\ndeletion of the uploaded file.\nA successful upload means the task has been registered; it does not mean the document is ready\nfor question answering.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.4441571380430044,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=1"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "h5",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "索引失败后是从已完成的分块继续吗？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "restarts the entire document after failure"
+            }
+          ],
+          "expected_patterns": [
+            "整篇|整个|全文|entire"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-2",
+              "document_id": "harbor",
+              "chunk_index": 2,
+              "content": "Harbor Indexing\nHarbor allows at most three attempts including the initial attempt.\nTemporary failures wait ten seconds after the first attempt and twenty seconds after the second\nattempt.\nInvalid credentials and embedding dimension mismatches are permanent errors that require\nconfiguration changes.\nThe task restarts the entire document after failure; it does not resume from the last completed text\nchunk.\nThe note makes no claim that an external model request executes exactly once.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.5274770751605685,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=3"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "harbor-0",
+              "document_id": "harbor",
+              "chunk_index": 0,
+              "content": "Harbor Indexing\nHarbor is a durable document indexing worker backed by PostgreSQL.\nA document record and its queued indexing job are created in the same database transaction.\nAn independent worker polls for pending work every five seconds when idle.\nObject storage is outside the database transaction. A failed metadata write requires compensating\ndeletion of the uploaded file.\nA successful upload means the task has been registered; it does not mean the document is ready\nfor question answering.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.4704306034131184,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=1"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "harbor-3",
+              "document_id": "harbor",
+              "chunk_index": 3,
+              "content": "Harbor Indexing\nThe completed text chunks and ready state are published in one database transaction.\nUsers can read only their own documents and chunks under row-level security policies.\nA service-role client can bypass RLS and therefore requires explicit ownership checks on the server.\nThe application does not expose privileged credentials to browsers. Private file access is checked\nagainst document ownership before issuing short-lived signed links.\nThe note does not measure public production uptime or report a maximum concurrent user count.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.46618387486204793,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=4"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "h6",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "service role 是否会绕过 RLS？",
+          "expected_evidence": [
+            {
+              "page": 4,
+              "quote": "service-role client can bypass RLS"
+            }
+          ],
+          "expected_patterns": [
+            "绕过|bypass"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-3",
+              "document_id": "harbor",
+              "chunk_index": 3,
+              "content": "Harbor Indexing\nThe completed text chunks and ready state are published in one database transaction.\nUsers can read only their own documents and chunks under row-level security policies.\nA service-role client can bypass RLS and therefore requires explicit ownership checks on the server.\nThe application does not expose privileged credentials to browsers. Private file access is checked\nagainst document ownership before issuing short-lived signed links.\nThe note does not measure public production uptime or report a maximum concurrent user count.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.5281555628065698,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=4"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "c1",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Cedar 的英文问题和中文问题各有多少？",
+          "expected_evidence": [
+            {
+              "page": 1,
+              "quote": "160 English questions and 160 Chinese questions"
+            }
+          ],
+          "expected_patterns": [
+            "160"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-0",
+              "document_id": "cedar",
+              "chunk_index": 0,
+              "content": "Cedar Search\nCedar evaluates multilingual retrieval on a collection of 80 technical manuals.\nThe evaluation set contains 160 English questions and 160 Chinese questions.\nThe collection includes repeated headings to test whether citations retain the correct physical PDF\npage.\nA citation must point to a retrieved chunk from the selected document. An identifier that exists does\nnot prove that a claim is supported.\nEvidence annotations include exact quotations rather than only page labels so that an unrelated\nparagraph on the correct page is not counted as a hit.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.6371208881678513,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=1"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.5130061760381517,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "cedar-2",
+              "document_id": "cedar",
+              "chunk_index": 2,
+              "content": "Cedar Search\nFor unanswerable questions, Cedar reports refusal accuracy of 0.90.\nA false refusal occurs when the system refuses a question that has annotated supporting evidence.\nCitation identifier validity is measured separately from citation evidence precision.\nThe identifier check detects references outside the supplied evidence list. The evidence check\ncompares cited quotations with human annotations, and still is not a general semantic proof.\nA heuristic refusal detector can misclassify mixed answers containing both claims and uncertainty.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.5046014430229309,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=3"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "c2",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Cedar 中关键词和混合检索的 MRR 各是多少？",
+          "expected_evidence": [
+            {
+              "page": 2,
+              "quote": "keyword-only baseline achieved an MRR of 0.54"
+            },
+            {
+              "page": 2,
+              "quote": "Hybrid keyword and dense retrieval achieved an MRR of 0.68"
+            }
+          ],
+          "expected_patterns": [
+            "0\\.54",
+            "0\\.68"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-1",
+              "document_id": "cedar",
+              "chunk_index": 1,
+              "content": "Cedar Search\nThe keyword-only baseline achieved an MRR of 0.54.\nHybrid keyword and dense retrieval achieved an MRR of 0.68.\nThe comparison keeps the document collection and evaluation questions fixed across retrieval\nmethods.\nMRR uses the reciprocal rank of the first relevant retrieved item, then averages across answerable\nquestions.\nA threshold can reduce irrelevant evidence but may also remove useful evidence. Parameters\nshould be chosen on development data.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.7632066631199202,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=2"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.5629124758969594,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "cedar-0",
+              "document_id": "cedar",
+              "chunk_index": 0,
+              "content": "Cedar Search\nCedar evaluates multilingual retrieval on a collection of 80 technical manuals.\nThe evaluation set contains 160 English questions and 160 Chinese questions.\nThe collection includes repeated headings to test whether citations retain the correct physical PDF\npage.\nA citation must point to a retrieved chunk from the selected document. An identifier that exists does\nnot prove that a claim is supported.\nEvidence annotations include exact quotations rather than only page labels so that an unrelated\nparagraph on the correct page is not counted as a hit.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5549948056587759,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=1"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "c3",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Cedar 对不可回答问题的拒答准确率是多少？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "refusal accuracy of 0.90"
+            }
+          ],
+          "expected_patterns": [
+            "0\\.9|90%"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-2",
+              "document_id": "cedar",
+              "chunk_index": 2,
+              "content": "Cedar Search\nFor unanswerable questions, Cedar reports refusal accuracy of 0.90.\nA false refusal occurs when the system refuses a question that has annotated supporting evidence.\nCitation identifier validity is measured separately from citation evidence precision.\nThe identifier check detects references outside the supplied evidence list. The evidence check\ncompares cited quotations with human annotations, and still is not a general semantic proof.\nA heuristic refusal detector can misclassify mixed answers containing both claims and uncertainty.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.6932961433189928,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=3"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.5398093487931467,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "cedar-1",
+              "document_id": "cedar",
+              "chunk_index": 1,
+              "content": "Cedar Search\nThe keyword-only baseline achieved an MRR of 0.54.\nHybrid keyword and dense retrieval achieved an MRR of 0.68.\nThe comparison keeps the document collection and evaluation questions fixed across retrieval\nmethods.\nMRR uses the reciprocal rank of the first relevant retrieved item, then averages across answerable\nquestions.\nA threshold can reduce irrelevant evidence but may also remove useful evidence. Parameters\nshould be chosen on development data.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.5315972242028275,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=2"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "c4",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Cedar 将原始回答和逐题结果保存为什么格式？",
+          "expected_evidence": [
+            {
+              "page": 4,
+              "quote": "per-question latency in JSON reports"
+            }
+          ],
+          "expected_patterns": [
+            "JSON"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.654970614863473,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "cedar-2",
+              "document_id": "cedar",
+              "chunk_index": 2,
+              "content": "Cedar Search\nFor unanswerable questions, Cedar reports refusal accuracy of 0.90.\nA false refusal occurs when the system refuses a question that has annotated supporting evidence.\nCitation identifier validity is measured separately from citation evidence precision.\nThe identifier check detects references outside the supplied evidence list. The evidence check\ncompares cited quotations with human annotations, and still is not a general semantic proof.\nA heuristic refusal detector can misclassify mixed answers containing both claims and uncertainty.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.5326753269257921,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=3"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "cedar-0",
+              "document_id": "cedar",
+              "chunk_index": 0,
+              "content": "Cedar Search\nCedar evaluates multilingual retrieval on a collection of 80 technical manuals.\nThe evaluation set contains 160 English questions and 160 Chinese questions.\nThe collection includes repeated headings to test whether citations retain the correct physical PDF\npage.\nA citation must point to a retrieved chunk from the selected document. An identifier that exists does\nnot prove that a claim is supported.\nEvidence annotations include exact quotations rather than only page labels so that an unrelated\nparagraph on the correct page is not counted as a hit.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5290129974920459,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=1"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "c5",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "什么叫 false refusal？",
+          "expected_evidence": [
+            {
+              "page": 3,
+              "quote": "refuses a question that has annotated supporting evidence"
+            }
+          ],
+          "expected_patterns": [
+            "有.*证据|有.*依据|has.*evidence"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-2",
+              "document_id": "cedar",
+              "chunk_index": 2,
+              "content": "Cedar Search\nFor unanswerable questions, Cedar reports refusal accuracy of 0.90.\nA false refusal occurs when the system refuses a question that has annotated supporting evidence.\nCitation identifier validity is measured separately from citation evidence precision.\nThe identifier check detects references outside the supplied evidence list. The evidence check\ncompares cited quotations with human annotations, and still is not a general semantic proof.\nA heuristic refusal detector can misclassify mixed answers containing both claims and uncertainty.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.5781508215257071,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=3"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.4119148310074468,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "c6",
+          "answerable": true,
+          "recall_at_k": 1,
+          "reciprocal_rank": 1,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Cedar 的测试文档使用什么许可？",
+          "expected_evidence": [
+            {
+              "page": 4,
+              "quote": "released under CC0"
+            }
+          ],
+          "expected_patterns": [
+            "CC0"
+          ],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.6043355497320247,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "cedar-0",
+              "document_id": "cedar",
+              "chunk_index": 0,
+              "content": "Cedar Search\nCedar evaluates multilingual retrieval on a collection of 80 technical manuals.\nThe evaluation set contains 160 English questions and 160 Chinese questions.\nThe collection includes repeated headings to test whether citations retain the correct physical PDF\npage.\nA citation must point to a retrieved chunk from the selected document. An identifier that exists does\nnot prove that a claim is supported.\nEvidence annotations include exact quotations rather than only page labels so that an unrelated\nparagraph on the correct page is not counted as a hit.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.4989951743570987,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=1"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "cedar-2",
+              "document_id": "cedar",
+              "chunk_index": 2,
+              "content": "Cedar Search\nFor unanswerable questions, Cedar reports refusal accuracy of 0.90.\nA false refusal occurs when the system refuses a question that has annotated supporting evidence.\nCitation identifier validity is measured separately from citation evidence precision.\nThe identifier check detects references outside the supplied evidence list. The evidence check\ncompares cited quotations with human annotations, and still is not a general semantic proof.\nA heuristic refusal detector can misclassify mixed answers containing both claims and uncertainty.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.49676888988355145,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=3"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "a7",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Atlas 实验使用的 GPU 具体型号是什么？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.534168981392778,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "atlas-3",
+              "document_id": "atlas",
+              "chunk_index": 3,
+              "content": "Atlas Retrieval\nAtlas does not support OCR for scanned image-only PDFs.\nThe released note does not specify a GPU model or monetary API cost.\nThe authors identify table extraction and two-column reading order as unresolved limitations.\nThe benchmark cannot establish production-scale throughput. The sample is small and the synthetic\ndocuments do not represent every scientific domain.\nThis is an original synthetic fixture for testing a software pipeline, not a published scientific result.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.5327642315339681,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=4"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.48093869903633824,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "a8",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Atlas 每月 API 费用是多少人民币？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "atlas-1",
+              "document_id": "atlas",
+              "chunk_index": 1,
+              "content": "Atlas Retrieval\nAtlas uses the BAAI/bge-m3 embedding model with 1024 output dimensions.\nThe baseline uses chunks of 1000 characters with a target overlap of 200 characters.\nThe retrieval stage returns at most five evidence chunks and uses a cosine similarity threshold of\n0.60.\nThe overlap configuration is measured in characters rather than tokenizer tokens. Indexing and\nquerying must use the same embedding model.\nThese values are baseline settings, not evidence that the configuration is optimal for every\ndocument collection.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.5232930569217352,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=2"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "atlas-3",
+              "document_id": "atlas",
+              "chunk_index": 3,
+              "content": "Atlas Retrieval\nAtlas does not support OCR for scanned image-only PDFs.\nThe released note does not specify a GPU model or monetary API cost.\nThe authors identify table extraction and two-column reading order as unresolved limitations.\nThe benchmark cannot establish production-scale throughput. The sample is small and the synthetic\ndocuments do not represent every scientific domain.\nThis is an original synthetic fixture for testing a software pipeline, not a published scientific result.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.5177866428501889,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=4"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "atlas-0",
+              "document_id": "atlas",
+              "chunk_index": 0,
+              "content": "Atlas Retrieval\nAtlas Retrieval studies evidence-grounded question answering over scientific documents.\nThe Atlas corpus contains 240 research papers and 1200 manually annotated questions.\nThe development split contains 200 questions; the held-out test split contains 1000 questions.\nThe benchmark measures evidence retrieval separately from answer generation. It does not treat\nfluent language as proof of correctness.\nEach annotation records a physical PDF page and a verbatim supporting quotation. A question may\nneed more than one supporting quotation.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5130930848724943,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/atlas/file?page=1"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "h7",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Harbor 公网生产环境的最高并发用户数量是多少？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-0",
+              "document_id": "harbor",
+              "chunk_index": 0,
+              "content": "Harbor Indexing\nHarbor is a durable document indexing worker backed by PostgreSQL.\nA document record and its queued indexing job are created in the same database transaction.\nAn independent worker polls for pending work every five seconds when idle.\nObject storage is outside the database transaction. A failed metadata write requires compensating\ndeletion of the uploaded file.\nA successful upload means the task has been registered; it does not mean the document is ready\nfor question answering.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5505742838309816,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=1"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "harbor-2",
+              "document_id": "harbor",
+              "chunk_index": 2,
+              "content": "Harbor Indexing\nHarbor allows at most three attempts including the initial attempt.\nTemporary failures wait ten seconds after the first attempt and twenty seconds after the second\nattempt.\nInvalid credentials and embedding dimension mismatches are permanent errors that require\nconfiguration changes.\nThe task restarts the entire document after failure; it does not resume from the last completed text\nchunk.\nThe note makes no claim that an external model request executes exactly once.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.5103375250956927,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=3"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "harbor-1",
+              "document_id": "harbor",
+              "chunk_index": 1,
+              "content": "Harbor Indexing\nEach claimed job receives a two-minute lease and a new random lease token.\nThe worker sends a heartbeat every thirty seconds to renew the lease.\nA single indexing attempt has a five-minute application deadline.\nExpired jobs can be reclaimed, but an old worker must not overwrite the result of a replacement\nworker. Publication checks the current token and lease expiry inside the database.\nA lease can prevent stale publication without preventing every duplicated external API call.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.49361818929657636,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=2"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "h8",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Harbor 使用的 Redis 版本号是什么？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "harbor-0",
+              "document_id": "harbor",
+              "chunk_index": 0,
+              "content": "Harbor Indexing\nHarbor is a durable document indexing worker backed by PostgreSQL.\nA document record and its queued indexing job are created in the same database transaction.\nAn independent worker polls for pending work every five seconds when idle.\nObject storage is outside the database transaction. A failed metadata write requires compensating\ndeletion of the uploaded file.\nA successful upload means the task has been registered; it does not mean the document is ready\nfor question answering.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.5262247707121445,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=1"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "harbor-2",
+              "document_id": "harbor",
+              "chunk_index": 2,
+              "content": "Harbor Indexing\nHarbor allows at most three attempts including the initial attempt.\nTemporary failures wait ten seconds after the first attempt and twenty seconds after the second\nattempt.\nInvalid credentials and embedding dimension mismatches are permanent errors that require\nconfiguration changes.\nThe task restarts the entire document after failure; it does not resume from the last completed text\nchunk.\nThe note makes no claim that an external model request executes exactly once.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.5019428905556933,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=3"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "harbor-3",
+              "document_id": "harbor",
+              "chunk_index": 3,
+              "content": "Harbor Indexing\nThe completed text chunks and ready state are published in one database transaction.\nUsers can read only their own documents and chunks under row-level security policies.\nA service-role client can bypass RLS and therefore requires explicit ownership checks on the server.\nThe application does not expose privileged credentials to browsers. Private file access is checked\nagainst document ownership before issuing short-lived signed links.\nThe note does not measure public production uptime or report a maximum concurrent user count.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.46806161412759606,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/harbor/file?page=4"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "c7",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Cedar 作者的电子邮箱地址是什么？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.552939897526086,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "cedar-0",
+              "document_id": "cedar",
+              "chunk_index": 0,
+              "content": "Cedar Search\nCedar evaluates multilingual retrieval on a collection of 80 technical manuals.\nThe evaluation set contains 160 English questions and 160 Chinese questions.\nThe collection includes repeated headings to test whether citations retain the correct physical PDF\npage.\nA citation must point to a retrieved chunk from the selected document. An identifier that exists does\nnot prove that a claim is supported.\nEvidence annotations include exact quotations rather than only page labels so that an unrelated\nparagraph on the correct page is not counted as a hit.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.4399689380356275,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=1"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "cedar-2",
+              "document_id": "cedar",
+              "chunk_index": 2,
+              "content": "Cedar Search\nFor unanswerable questions, Cedar reports refusal accuracy of 0.90.\nA false refusal occurs when the system refuses a question that has annotated supporting evidence.\nCitation identifier validity is measured separately from citation evidence precision.\nThe identifier check detects references outside the supplied evidence list. The evidence check\ncompares cited quotations with human annotations, and still is not a general semantic proof.\nA heuristic refusal detector can misclassify mixed answers containing both claims and uncertainty.\nSynthetic CC0 fixture - PDF page 3",
+              "similarity": 0.43787565726222333,
+              "page": 3,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=3"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        },
+        {
+          "id": "c8",
+          "answerable": false,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "answer_pattern_pass": null,
+          "refused": null,
+          "citation_check": null,
+          "citation_id_count": 0,
+          "valid_citation_count": 0,
+          "relevant_citation_count": 0,
+          "cited_evidence_recall": null,
+          "error": null,
+          "question": "Cedar 使用的 embedding 模型训练数据有哪些？",
+          "expected_evidence": [],
+          "expected_patterns": [],
+          "sources": [
+            {
+              "citation_id": "S1",
+              "chunk_id": "cedar-3",
+              "document_id": "cedar",
+              "chunk_index": 3,
+              "content": "Cedar Search\nCedar stores raw responses, retrieved chunks, citation identifiers and per-question latency in JSON\nreports.\nThe fixture deliberately omits the authors' email addresses and the training data of the embedding\nmodel.\nThis synthetic note is released under CC0 and may be redistributed with the software tests.\nReports must identify whether they used live model APIs or offline test doubles. Offline pipeline\nchecks must not be presented as real model quality scores.\nThe same small fixture set must not be described as a held-out public benchmark for production\nRAG systems.\nSynthetic CC0 fixture - PDF page 4",
+              "similarity": 0.6254007391628263,
+              "page": 4,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=4"
+            },
+            {
+              "citation_id": "S2",
+              "chunk_id": "cedar-1",
+              "document_id": "cedar",
+              "chunk_index": 1,
+              "content": "Cedar Search\nThe keyword-only baseline achieved an MRR of 0.54.\nHybrid keyword and dense retrieval achieved an MRR of 0.68.\nThe comparison keeps the document collection and evaluation questions fixed across retrieval\nmethods.\nMRR uses the reciprocal rank of the first relevant retrieved item, then averages across answerable\nquestions.\nA threshold can reduce irrelevant evidence but may also remove useful evidence. Parameters\nshould be chosen on development data.\nSynthetic CC0 fixture - PDF page 2",
+              "similarity": 0.5065579122060805,
+              "page": 2,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=2"
+            },
+            {
+              "citation_id": "S3",
+              "chunk_id": "cedar-0",
+              "document_id": "cedar",
+              "chunk_index": 0,
+              "content": "Cedar Search\nCedar evaluates multilingual retrieval on a collection of 80 technical manuals.\nThe evaluation set contains 160 English questions and 160 Chinese questions.\nThe collection includes repeated headings to test whether citations retain the correct physical PDF\npage.\nA citation must point to a retrieved chunk from the selected document. An identifier that exists does\nnot prove that a claim is supported.\nEvidence annotations include exact quotations rather than only page labels so that an unrelated\nparagraph on the correct page is not counted as a hit.\nSynthetic CC0 fixture - PDF page 1",
+              "similarity": 0.49360246272777564,
+              "page": 1,
+              "location_verified": true,
+              "url": "/api/papers/cedar/file?page=1"
+            }
+          ],
+          "answer": null,
+          "latency_ms": 0,
+          "answer_pattern_match": null,
+          "mixed_answer_refusal": null,
+          "failure_category": "not_evaluated"
+        }
+      ]
+    }
+  ],
+  "rescored_at": "2026-11-23T12:14:54.141Z",
+  "scoring_version": "strict-v2-plus-mixed-refusal-diagnostics"
+}

@@ -4,6 +4,7 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { readChatEvents } from "../src/lib/chat/stream";
 
 loadEnvConfig(process.cwd());
 
@@ -77,11 +78,29 @@ async function main() {
   assert.ok(ownerChunks.data?.length);
   const chat=await request('/api/chat',a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({paperId:id,question:'Paper Assistant smoke test: vector retrieval and cited question answering?'})});
   assert.equal(chat.status,200);
-  const events=await chat.text();
-  assert.match(events,/"type":"sources"/);
-  assert.match(events,/"type":"chunk"/);
-  assert.match(events,/"type":"done"/);
-  assert.doesNotMatch(events,/"type":"error"/);
+  assert.ok(chat.body);
+  const events=[];
+  for await (const event of readChatEvents(chat.body)) events.push(event);
+  const sourceEvent=events.find(event=>event.type==='sources');
+  assert.ok(sourceEvent && sourceEvent.type==='sources' && sourceEvent.sources.length);
+  if (!sourceEvent || sourceEvent.type!=='sources') throw new Error('没有来源');
+  assert.equal(sourceEvent.sources[0].citation_id,'S1');
+  assert.equal(sourceEvent.sources[0].page,1);
+  assert.equal(sourceEvent.sources[0].location_verified,true);
+  assert.ok(events.some(event=>event.type==='chunk' && event.content.length));
+  const doneEvent=events.at(-1);
+  assert.equal(doneEvent?.type,'done');
+  if (doneEvent?.type==='done') assert.equal(doneEvent.citation_check.status,'valid');
+  assert.ok(!events.some(event=>event.type==='error'));
+  assert.equal((await request('/api/papers/'+id+'/file?page=1',b,{redirect:'manual'})).status,404);
+  assert.equal((await request('/api/papers/'+id+'/reindex',b,{method:'POST'})).status,404);
+  assert.equal((await request('/api/papers/'+id+'/file?page=1',undefined,{redirect:'manual'})).status,401);
+  const file=await request('/api/papers/'+id+'/file?page=1',a,{redirect:'manual'});
+  assert.equal(file.status,302);
+  assert.match(file.headers.get('location')??'',/#page=1$/);
+  const signedPdf=await fetch(file.headers.get('location')!,{signal:AbortSignal.timeout(20000)});
+  assert.equal(signedPdf.status,200);
+  assert.equal(Buffer.from(await signedPdf.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
   console.log('PASS: 真实双账号的上传、归属隔离、RLS、私有文件和引用问答');
 
   // Simulate a crashed lease on this test-only document, never on real user data.
@@ -105,6 +124,11 @@ async function main() {
   assert.equal((await request('/api/papers/'+id+'/retry',a,{method:'POST'})).status,202);
   await waitForReady(id,a);
   console.log('PASS: 所有者手动重试恢复 ready');
+  assert.equal((await request('/api/papers/'+id+'/reindex',a,{method:'POST'})).status,202);
+  await waitForReady(id,a);
+  const rebuilt=await a.client.from('document_chunks').select('metadata').eq('document_id',id);
+  assert.ok(rebuilt.data?.every(chunk=>chunk.metadata.citation_version===1 && chunk.metadata.page===1));
+  console.log('PASS: 所有者重新索引并发布真实页码');
 }
 
 main().catch(error=>{console.error(error instanceof Error?error.message:'验收失败');process.exitCode=1;}).finally(async()=>{

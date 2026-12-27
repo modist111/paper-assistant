@@ -93,6 +93,19 @@ function PaperDetailContent({
     }
   }
 
+  async function handleReindex() {
+    if (!confirm("重新解析原 PDF 以生成带页码的引用？将重新调用向量服务，处理期间暂不可问答。")) return;
+    setRetrying(true);
+    try {
+      const response = await fetch(`/api/papers/${id}/reindex`, { method: "POST" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "重新索引失败");
+      setPaper((previous) => previous ? { ...previous, status: "processing", error_message: null } : previous);
+      setJob(null);
+    } catch (error) { alert(error instanceof Error ? error.message : "重新索引失败"); }
+    finally { setRetrying(false); }
+  }
+
   if (loading) {
     return (
       <div className="container mx-auto px-4 py-8">
@@ -214,6 +227,7 @@ function PaperDetailContent({
           <Separator />
 
           <div className="flex gap-3">
+            {paper.status === "ready" && <Button variant="outline" size="sm" onClick={handleReindex} disabled={retrying}>重新索引页码</Button>}
             {paper.status === "ready" && (
               <Link href={`/chat/${paper.id}`}>
                 <Button className="gap-2">

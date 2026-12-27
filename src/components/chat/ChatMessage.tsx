@@ -3,6 +3,7 @@
 import ReactMarkdown from "react-markdown";
 import { cn } from "@/lib/utils";
 import { SourceCitation } from "./SourceCitation";
+import { linkCitations } from "@/lib/ai/citations";
 import type { ChatMessage as ChatMessageType } from "@/types";
 
 interface ChatMessageProps {
@@ -19,6 +20,8 @@ export function ChatMessageBubble({
   isStreaming = false,
 }: ChatMessageProps) {
   const isUser = message.role === "user";
+  const citationPrefix = `citation-${message.id}`;
+  const linkedContent = linkCitations(message.content, message.sources ?? [], citationPrefix);
 
   return (
     <div
@@ -60,7 +63,7 @@ export function ChatMessageBubble({
         ) : (
           <div className="prose prose-sm dark:prose-invert max-w-none">
             {message.content ? (
-              <ReactMarkdown>{message.content}</ReactMarkdown>
+              <ReactMarkdown>{linkedContent}</ReactMarkdown>
             ) : (
               <span className="inline-flex items-center gap-1 text-muted-foreground">
                 <span className="inline-block h-1 w-1 animate-pulse rounded-full bg-current" />
@@ -73,8 +76,11 @@ export function ChatMessageBubble({
             {!isStreaming &&
               message.sources &&
               message.sources.length > 0 && (
-                <SourceCitation sources={message.sources} />
+                <SourceCitation sources={message.sources} idPrefix={citationPrefix} citedIds={message.citation_check?.cited_ids} />
               )}
+            {!isStreaming && message.citation_check && ["invalid", "missing"].includes(message.citation_check.status) && (
+              <p className="mt-2 text-xs text-amber-700 dark:text-amber-300" role="status">该回答存在缺失或无效的引用编号，请核对原文。引用核验仅检查编号，不能保证结论正确。</p>
+            )}
           </div>
         )}
       </div>

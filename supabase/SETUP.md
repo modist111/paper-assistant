@@ -90,3 +90,21 @@ WHERE id IN ('确认属于此账号的论文 UUID');
 - 不将 service_role、数据库连接串或模型密钥放到 NEXT_PUBLIC_* 变量中。
 
 API 权限、租约、原子发布与面试说明见 `docs/security-and-indexing.md`。
+
+
+## 带页码的引用与重建旧索引
+
+依次执行 001、002、003（`003_citation_reindex.sql`）；已有配置 DATABASE_URL 的项目可执行 `npm run db:migrate`，迁移器按校验和跳过已完成的 002，再应用 003。不会自动修改原论文或重跑向量。
+
+新上传的文字 PDF 会保存物理页码。旧论文在详情点击“重新索引页码”，会重新调用向量服务并暂时暂停问答。引用文件链接通过用户会话验证所有者后签名，60 秒有效；不要公开分享。
+
+参见 [RAG 评测与真实引用](../docs/rag-evaluation-and-citations.md)。
+
+
+## 混合检索与重排序（004）
+
+执行 `supabase/migrations/004_hybrid_retrieval.sql`（或现有配置运行 `npm run db:migrate`）。新增GIN全文索引与 `search_hybrid_candidates` 只读RPC，RLS和论文归属/ready状态约束应用于两路候选；不删除论文、不更换embedding模型、不重建已有向量。
+
+`RAG_PROFILE=hybrid` 开启RRF，`hybrid-rerank` 额外调用重排序服务。默认baseline不变。重排序默认复用本机Embedding服务地址/密钥，支持RERANK_API_BASE_URL、RERANK_API_KEY、RERANK_MODEL。读取候选后会把这些论文原文发送至配置的重排序服务。更改配置后重启Next.js。
+
+[独立验证报告与限制](../docs/hybrid-rerank-validation.md)。

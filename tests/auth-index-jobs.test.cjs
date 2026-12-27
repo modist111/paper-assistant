@@ -32,7 +32,7 @@ test('PostgreSQL migrations: ownership, task leases and atomic publication', asy
     ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO service_role;
     SET search_path = public,extensions;
   `);
-  for (const name of ['001_init.sql', '002_auth_and_index_jobs.sql']) {
+  for (const name of ['001_init.sql', '002_auth_and_index_jobs.sql', '003_citation_reindex.sql']) {
     await db.exec(fs.readFileSync(path.join(__dirname, '../supabase/migrations', name), 'utf8'));
   }
   await db.query('INSERT INTO auth.users(id) VALUES ($1),($2)', [owner,stranger]);
@@ -172,6 +172,23 @@ test('PostgreSQL migrations: ownership, task leases and atomic publication', asy
     assert.equal((await db.query('SELECT status FROM document_index_jobs')).rows[0].status,'ready');
   });
 
+  await t.test('owner reindex preserves old chunks, blocks duplicates and fences stale publishers', async () => {
+    await reset();
+    const old = await claim();
+    assert.equal(await finish(old.lease_token),true);
+    assert.equal((await db.query('SELECT reindex_document_for_citations($1,$2) AS ok',[documentId,stranger])).rows[0].ok,false);
+    await db.exec('SET ROLE authenticated');
+    await assert.rejects(db.query('SELECT reindex_document_for_citations($1,$2)',[documentId,owner]),/permission denied/);
+    await db.exec('RESET ROLE');
+    assert.equal((await db.query('SELECT reindex_document_for_citations($1,$2) AS ok',[documentId,owner])).rows[0].ok,true);
+    assert.equal((await db.query('SELECT count(*)::int AS n FROM document_chunks')).rows[0].n,1);
+    assert.equal((await db.query('SELECT reindex_document_for_citations($1,$2) AS ok',[documentId,owner])).rows[0].ok,false);
+    const replacement = await claim();
+    assert.equal(await finish(old.lease_token),false);
+    assert.equal(await finish(replacement.lease_token),true);
+    assert.equal((await db.query('SELECT count(*)::int AS n FROM document_chunks')).rows[0].n,1);
+  });
+
   await t.test('private PDF reads require document ownership, not merely knowledge of the storage path', async () => {
     await reset();
     await db.query('INSERT INTO storage.objects(bucket_id,name) VALUES ($1,$2)',['papers',owner+'/test.pdf']);
@@ -183,5 +200,14 @@ test('PostgreSQL migrations: ownership, task leases and atomic publication', asy
     await db.exec('SET ROLE authenticated');
     assert.equal((await db.exec('SELECT * FROM storage.objects'))[0].rows.length,1);
     await db.exec('RESET ROLE');
+  });
+  await t.test('a legacy ready document without a job can be reindexed only by its owner', async () => {
+    await reset();
+    await db.query('DELETE FROM document_index_jobs WHERE document_id=$1',[documentId]);
+    await db.query("UPDATE documents SET status='ready' WHERE id=$1",[documentId]);
+    assert.equal((await db.query('SELECT reindex_document_for_citations($1,$2) AS ok',[documentId,stranger])).rows[0].ok,false);
+    assert.equal((await db.query('SELECT count(*)::int AS n FROM document_index_jobs')).rows[0].n,0);
+    assert.equal((await db.query('SELECT reindex_document_for_citations($1,$2) AS ok',[documentId,owner])).rows[0].ok,true);
+    assert.equal((await db.query('SELECT status FROM document_index_jobs')).rows[0].status,'queued');
   });
 });
